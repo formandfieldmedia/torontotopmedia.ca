@@ -1,0 +1,22 @@
+{
+  "name": "torontotopmedia.ca",
+  "version": "2027.2.0",
+  "private": true,
+  "description": "Source and build for torontotopmedia.ca (Toronto Top Media), English and French",
+  "type": "module",
+  "scripts": {
+    "build": "node ttm/build.mjs",
+    "build:docs": "TTM_OUT=docs node ttm/build.mjs",
+    "check": "python3 ttm/check.py dist-ttm",
+    "check:docs": "python3 ttm/check.py docs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,7 @@
+[{"name":"home-general","start":"/","cta":"/contact/"},
+ {"name":"video-production","start":"/services/video-production/","cta":"/contact/advertising/?division=video-production&type=Video%20production"},
+ {"name":"defence-service","start":"/services/aerospace-defence-communications/","cta":"/contact/industrial/?division=aerospace-defence-communications&type=Defence%20or%20aerospace%20media"},
+ {"name":"engineering","start":"/contact/engineering/","cta":"/contact/engineering/"},
+ {"name":"enterprise","start":"/contact/enterprise/","cta":"/contact/enterprise/"},
+ {"name":"fr-contact","start":"/fr/contact/","cta":"/fr/contact/"},
+ {"name":"fr-industrial","start":"/fr/contact/industriel/","cta":"/fr/contact/industriel/"}]

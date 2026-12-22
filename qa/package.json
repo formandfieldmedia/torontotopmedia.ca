@@ -1,0 +1,10 @@
+{
+  "name": "torontotopmedia.ca-qa",
+  "private": true,
+  "description": "Browser test scripts for the Toronto Top Media website (not needed to build or deploy)",
+  "type": "module",
+  "dependencies": {
+    "axe-core": "4.14.1",
+    "puppeteer-core": "26.0.0"
+  }
+}

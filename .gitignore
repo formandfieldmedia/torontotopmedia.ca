@@ -1,0 +1,21 @@
+# Dependencies and caches (recreated by npm ci and by the build)
+node_modules/
+qa/node_modules/
+.cache/
+__pycache__/
+
+# Local build output (the deployable copy lives in docs/)
+dist-ttm/
+dist-ttm-*/
+qa/out/
+
+# Secrets and local settings: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.github-token
+
+*.log
+.DS_Store
