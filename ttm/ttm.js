@@ -368,8 +368,8 @@
     if (x) { const filled = () => [...x.querySelectorAll('input:not([type=hidden]):not([type=radio]),textarea')].some((el) => el.value.trim()); requestAnimationFrame(() => { if (filled()) x.open = true; }); f.addEventListener('submit', () => { if (filled()) x.open = true; }); }
     // Revenue attribution counts delivered enquiries only: details are recorded once the form service accepted the enquiry.
     const detail = (event) => { try { (window.dataLayer = window.dataLayer || []).push({ event, topic, entry_topic: entry, division: (f.elements.division && f.elements.division.value) || '', pathway: (f.elements.pathway && (f.querySelector('[name="pathway"]:checked, input[type="hidden"][name="pathway"]') || {}).value) || '', budget_range: (f.elements.budget && f.elements.budget.value) || 'not stated', project_type: ((f.elements.project_type && f.elements.project_type.value) || '') + (f.elements.project_type_other && f.elements.project_type_other.value ? ': ' + f.elements.project_type_other.value : '') }); } catch (e) {} };
-    f.addEventListener('ctm:sent', () => detail('tt_enquiry_detail'));
-    f.addEventListener('ctm:failed', () => detail('tt_enquiry_failed'));
+    f.addEventListener('ttm:sent', () => detail('tt_enquiry_detail'));
+    f.addEventListener('ttm:failed', () => detail('tt_enquiry_failed'));
   });
   if (topic) try { (window.dataLayer = window.dataLayer || []).push({ event: 'tt_page_context', topic, entry_topic: entry }); } catch (e) {}
 })();

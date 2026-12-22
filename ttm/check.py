@@ -36,5 +36,15 @@ for u in pages:
 sm=open(D+'/sitemap.xml').read(); locs=re.findall(r'<loc>https://torontotopmedia\.ca([^<]*)</loc>',sm)
 for u in locs:
   if u not in pages or 'noindex' in pages[u]: F.append(f'sitemap bad: {u}')
+# Deployed-files standard: no internal identifiers, other brands or development files anywhere in the deployed folder
+# (scripts, styles, data and text files included), and nothing that belongs only in the private repository.
+intern=re.compile(r'''(['"])(ctm|wtm|vtm)[-:]|canada ?top ?media|canadatopmedia|winnipeg|vancouver ?top ?media|vancouvertopmedia|formandfield''',re.I)
+for r,_,fs in os.walk(D):
+  for f in fs:
+    p=os.path.join(r,f); rel='/'+os.path.relpath(p,D)
+    if f.endswith(('.md','.mjs','.py','.csv','.map','.env')) or f.startswith('.env') or f in ('package.json','package-lock.json','library.json','library-fr.json','library-excluded.json'): F.append(f'{rel}: development file in the deployed folder'); continue
+    if f.endswith(('.html','.js','.css','.json','.txt','.xml','.webmanifest','.svg')) or f in ('_headers','_redirects','CNAME'):
+      m=intern.search(open(p,encoding='utf8',errors='ignore').read())
+      if m: F.append(f'{rel}: internal reference "{m.group(0)}"')
 words=sum(len(re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>','',h,flags=re.S)).split()) for h in pages.values())
 print(f'{len(pages)} pages, {len(locs)} in sitemap, {words} words total, {len(F)} faults'); print('\n'.join(F[:80]))

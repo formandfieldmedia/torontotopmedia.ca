@@ -73,7 +73,7 @@ async function worker(id) {
   p.on('console', (m) => { if (cur && m.type() === 'error' && !/ERR_FAILED|ERR_ABORTED|Failed to load resource/.test(m.text())) cur.err.push(m.text().slice(0, 160)); });
   p.on('response', (r) => { if (cur && r.status() >= 400) cur.bad.push(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')); });
   p.on('requestfailed', (r) => { const t = r.resourceType(); if (cur && t !== 'image' && t !== 'media') cur.bad.push('failed ' + r.url().replace(/^https?:\/\/[^/]+/, '')); });
-  await p.evaluateOnNewDocument(() => { window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {} try { sessionStorage.setItem('ctm-intro', '1'); } catch (e) {} });
+  await p.evaluateOnNewDocument(() => { window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {} try { sessionStorage.setItem('ttm-intro', '1'); } catch (e) {} });
   while (pages.length) {
     const u = pages.shift(); const rec = (res[u] = {});
     for (const [w, h] of SIZES) {

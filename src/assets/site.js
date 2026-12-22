@@ -7,7 +7,7 @@ const $ = (s, el = d) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
 /* opening: once per session, never with reduced motion */
-try { if (sessionStorage.getItem('ctm-intro') || reduce) root.classList.add('seen'); else sessionStorage.setItem('ctm-intro', '1'); } catch (e) {}
+try { if (sessionStorage.getItem('ttm-intro') || reduce) root.classList.add('seen'); else sessionStorage.setItem('ttm-intro', '1'); } catch (e) {}
 const intro = $('.intro'); if (intro) intro.addEventListener('animationend', (e) => { if (e.animationName === 'intro') intro.remove(); });
 
 /* header over dark heroes */
@@ -274,7 +274,7 @@ $$('[data-form]').forEach((form) => {
   /* arriving from a tag or a row: the thing that was pressed is already written in */
   { const lc = q.getAll('loc'); if (lc.length && form.elements.locations && !form.elements.locations.value) form.elements.locations.value = lc.join(', '); }
   { const ab = (q.get('about') || '').slice(0, 160); if (ab && form.elements.message && !form.elements.message.value) { form.elements.message.value = (fr ? 'Objet : ' : 'Regarding: ') + ab + '\n\n'; } }
-  try { const b = sessionStorage.getItem('ctm-brief'); if (b && form.elements.message && !form.elements.message.value) { form.elements.message.value = b; sessionStorage.removeItem('ctm-brief'); } } catch (e) { /* storage unavailable */ }
+  try { const b = sessionStorage.getItem('ttm-brief'); if (b && form.elements.message && !form.elements.message.value) { form.elements.message.value = b; sessionStorage.removeItem('ttm-brief'); } } catch (e) { /* storage unavailable */ }
   /* pathway chooser: the choice is shown, named and followed by the next step */
   { const radios = $$('input[name="pathway"]', form), ps = $('[data-pth-s]', form), pn = $('[data-pth-n]', form), go = $('[data-pth-go]', form), grid = $('.fm-g', form);
     const show = () => { const r = radios.find((x) => x.checked); if (r && pn) pn.textContent = ps.dataset.sel + ': ' + r.closest('label').querySelector('b').textContent; };
@@ -315,7 +315,7 @@ $$('[data-form]').forEach((form) => {
     if (form.dataset.mode === 'email') {
       /* direct-email enquiries: no form service is connected, so the visitor's own email app sends it; nothing is shown as sent */
       const d = draft(), h = d.url.replace(/&/g, '&amp;');
-      form.dispatchEvent(new CustomEvent('ctm:email', { bubbles: true }));
+      form.dispatchEvent(new CustomEvent('ttm:email', { bubbles: true }));
       status.className = 'status';
       status.innerHTML = fr ? `Votre logiciel de courriel s’ouvre avec votre demande adressée à ${form.dataset.email}. Envoyez-la depuis ce courriel. S’il ne s’est pas ouvert, <a class="ln" href="${h}">ouvrez-le de nouveau</a> ou <button type="button" class="ln" data-copy-enq>copiez vos réponses</button>.` : `Your email app is opening with your enquiry addressed to ${form.dataset.email}. Send it from that email. If it did not open, <a class="ln" href="${h}">open it again</a> or <button type="button" class="ln" data-copy-enq>copy your answers</button>.`;
       copyBtn(d); if (rv) { const b = $('[data-send-now]', rv); if (b) b.disabled = false; }
@@ -328,10 +328,10 @@ $$('[data-form]').forEach((form) => {
       /* data-ep: an external form service (JSON reply); otherwise the host itself takes the POST at the thanks page */
       const r = await fetch(form.getAttribute('action'), ep ? { method: 'POST', headers: { Accept: 'application/json' }, body: fd } : multi ? { method: 'POST', body: fd } : { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() });
       if (!r.ok) throw 0;
-      form.dispatchEvent(new CustomEvent('ctm:sent', { bubbles: true }));
+      form.dispatchEvent(new CustomEvent('ttm:sent', { bubbles: true }));
       { const u_ = form.dataset.thanks || form.getAttribute('action'); window.__go ? window.__go(u_) : (location.href = u_); }
     } catch (err) {
-      form.dispatchEvent(new CustomEvent('ctm:failed', { bubbles: true }));
+      form.dispatchEvent(new CustomEvent('ttm:failed', { bubbles: true }));
       status.className = 'status bad';
       if (window.__pv) { status.textContent = fr ? 'Ceci est une copie de prévisualisation : les formulaires ne sont reliés qu’au site en ligne. Rien n’a été envoyé.' : 'This is a preview copy: forms are connected only on the live site. Nothing was sent.'; btn.disabled = false; if (rv) { const b = $('[data-send-now]', rv); if (b) b.disabled = false; } return; }
       /* The host did not accept the form: nothing is lost. The answers go into a ready-to-send email, and can be copied. */
@@ -500,14 +500,14 @@ document.addEventListener('input', (e) => { const t = e.target; if (!t.classList
   window.dataLayer = window.dataLayer || [];
   const ev = (n, p) => { window.dataLayer.push(Object.assign({ event: n }, p)); if (typeof window.gtag === 'function') window.gtag('event', n, p); };
   const q = new URLSearchParams(window.__pv ? window.__pv.q : location.search); let ft = null;
-  try { localStorage.removeItem('ctm-ft'); ft = JSON.parse(sessionStorage.getItem('ctm-ft') || 'null'); } catch (e) { ft = null; }
-  if (!ft) { ft = { landing: location.pathname, ref: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '', s: q.get('utm_source') || '', m: q.get('utm_medium') || '', c: q.get('utm_campaign') || '' }; try { sessionStorage.setItem('ctm-ft', JSON.stringify(ft)); } catch (e) {} }
+  try { localStorage.removeItem('ttm-ft'); ft = JSON.parse(sessionStorage.getItem('ttm-ft') || 'null'); } catch (e) { ft = null; }
+  if (!ft) { ft = { landing: location.pathname, ref: document.referrer && document.referrer.indexOf(location.host) < 0 ? document.referrer : '', s: q.get('utm_source') || '', m: q.get('utm_medium') || '', c: q.get('utm_campaign') || '' }; try { sessionStorage.setItem('ttm-ft', JSON.stringify(ft)); } catch (e) {} }
   const set = (f, n, v) => { const el = f.querySelector(`input[name="${n}"]`); if (el && !el.value) el.value = v || ''; };
   document.querySelectorAll('form[data-netlify], form[data-ep]').forEach((f) => {
     set(f, 'landing_page', ft.landing); set(f, 'referrer', ft.ref); set(f, 'utm_source', ft.s); set(f, 'utm_medium', ft.m); set(f, 'utm_campaign', ft.c); set(f, 'page', location.pathname);
     /* a lead is counted only when the enquiry was accepted; forms that post natively still count on submit */
     const lead = () => ev('generate_lead', { form_name: f.getAttribute('name') || 'form', page_path: location.pathname });
-    if (f.hasAttribute('data-form')) f.addEventListener('ctm:sent', lead); else f.addEventListener('submit', lead);
+    if (f.hasAttribute('data-form')) f.addEventListener('ttm:sent', lead); else f.addEventListener('submit', lead);
   });
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="mailto:"]'); if (a) ev('contact_email', { page_path: location.pathname }); });
   if (/\/(thanks|fr\/merci)\/$/.test(location.pathname)) ev('inquiry_complete', { page_path: location.pathname });
@@ -642,7 +642,7 @@ document.addEventListener('input', (e) => { const t = e.target; if (!t.classList
 
 /* ───────── Enquiry continuity: what the visitor looked at travels with them to the form ───────── */
 {
-  const d = document, fr = /^fr\b/i.test(d.documentElement.lang || ''), KEY = fr ? 'ctm-ctx-fr' : 'ctm-ctx';
+  const d = document, fr = /^fr\b/i.test(d.documentElement.lang || ''), KEY = fr ? 'ttm-ctx-fr' : 'ttm-ctx';
   const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } };
   const save = (o) => { try { sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { /* storage unavailable */ } };
   const crumbs = [...d.querySelectorAll('.bc li')].map((li) => li.textContent.trim());

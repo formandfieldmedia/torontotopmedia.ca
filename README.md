@@ -2,7 +2,7 @@
 
 This is the complete project for torontotopmedia.ca: source code, photographs, fonts, build scripts, documentation and the finished website. It is the permanent source of truth for the site. A fresh clone can rebuild the website and deploy it without any preview service or working environment.
 
-**Keep this repository private.** It contains the photo source register (`library.json`, `media/toronto-phase1/register.csv`) and internal build notes.
+**This repository stays private.** The website is public, but this development repository is not. Only `docs/`, the production website, is ever deployed. The repository also holds the private photo source register (`library.json`, `media/toronto-phase1/register.csv`), internal notes and development tools, and none of these are deployed.
 
 ## What is in the repository
 
@@ -71,6 +71,13 @@ TTM_FORM_ENDPOINT=https://<form service endpoint> npm run build:docs
 
 The build renders the photographs in black and white (the flag hero keeps its spot colour), in AVIF and WebP at several widths, within the framework's byte ceilings. Each page draws its own set. A photograph is placed only on pages of its own subject. Where an industry has no suitable photograph, the page shows a typographic panel instead of an unrelated photo.
 
+**Attribution.** The site uses 347 photographs. The licences on record are: Unsplash License (219), Pexels License (15), CC0 (41) and public domain (7). None of these requires a credit, so the site shows no photo credits. The licences of the other 65 are not on record here and must be confirmed:
+
+- 49 come from the owner's own photo libraries (`library:*`, `user-supplied` and `owner:supplied` in `library.json`).
+- 16 have Unsplash-style file names but no register entry: `p0006`, `p0025`, `p0027`, `p0030`, `p0033`, `p0037`, `p0040`, `p0046`, `p0292`, `p0294`, `p0705` and `p0714` in `library/`, and `TTM-0101`, `TTM-0123`, `TTM-0142` and `TTM-0705` in `media/toronto-phase1/`.
+
+If any photograph is used under a licence that requires a credit (CC BY, for example), the credit must appear on the site.
+
 To add a photograph: put the file in `library/`, then add an entry to `library.json` (id, file, width, height, orientation `l` or `p`, category, English description, source and licence) and its French description to `library-fr.json`, and rebuild. To pin a photograph to a page, add `'#<id>'` to that page's `photos` or `cats` list. Use only photographs with no identifiable faces unless a release exists.
 
 ## Rules the build enforces
@@ -88,9 +95,11 @@ The checker (`ttm/check.py`) also rejects other brand or city names, drone or ae
 
 ## Repository standard (every Top Media website)
 
-1. One private repository per website, named exactly as its domain, in the formandfieldmedia account.
-2. It holds the complete editable source, every photograph and font the build uses with the photo register, pinned dependencies, build settings without secrets, and the tested website in `docs/`.
-3. `README.md` covers structure, build and standards. `DEPLOY.md` covers hosting, DNS and the mailbox. `qa/` holds the release test scripts.
-4. Before a release is called complete, it is rebuilt from a fresh clone and the output must match `docs/` exactly.
-5. Before a release is replaced, the previous one is kept on a backup branch.
-6. Secrets, `node_modules/`, caches and local build folders are never committed.
+1. Each website has one private repository in the formandfieldmedia account, named exactly as its domain. Development repositories are never made public.
+2. The repository holds the complete editable source, every photograph and font the build uses (with the photo register), pinned dependencies, build settings without secrets, and the tested website in `docs/`. The commit history is kept in full and is never rewritten or deleted.
+3. Only `docs/` is deployed, through a host that can serve a private repository. `docs/` never contains internal documentation, development tools, the photo register or references to other brands.
+4. Every photograph whose licence requires a credit is credited on the site.
+5. `README.md` covers structure, build and standards. `DEPLOY.md` covers hosting, DNS and the mailbox. `qa/` holds the release test scripts.
+6. A release counts as complete only when a fresh clone rebuilds it and the output matches `docs/` exactly.
+7. Before a release is replaced, the previous one is kept on a backup branch.
+8. Secrets, `node_modules/`, caches and local build folders are never committed.

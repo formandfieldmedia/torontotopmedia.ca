@@ -20,7 +20,7 @@ const newPage = async (w, opts = {}) => {
   p.on('pageerror', (e) => p._err.push(String(e.message || e).slice(0, 160)));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_/.test(m.text())) p._err.push(m.text().slice(0, 160)); });
   await p.evaluateOnNewDocument((mouse) => {
-    try { sessionStorage.setItem('ctm-intro', '1'); } catch (e) {}
+    try { sessionStorage.setItem('ttm-intro', '1'); } catch (e) {}
     window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch (e) {}
     if (mouse) { const mm = window.matchMedia.bind(window); window.matchMedia = (q) => (/hover:\s*hover|pointer:\s*fine/.test(q) && !/reduced/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q)); }
   }, !!opts.mouse);

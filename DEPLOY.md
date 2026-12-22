@@ -18,18 +18,17 @@ Without `TTM_FORM_ENDPOINT`, every enquiry form works in direct-email mode. The 
 TTM_FORM_ENDPOINT=https://<form service endpoint> npm run build:docs
 ```
 
-## 2. GitHub Pages (account formandfieldmedia)
+## 2. Hosting: deploy docs/ only, from this private repository
 
-This repository must stay private: it holds the photo source register. GitHub Free offers Pages only for public repositories, so choose one of these:
+This repository stays private. Only `docs/`, the production website, is deployed. The source, the photo register, the documentation and the development tools never are. The host must be able to serve a private repository. GitHub Free offers Pages only for public repositories.
 
-- **GitHub Pro on formandfieldmedia.** Pages can then serve this private repository. The website is public but the repository stays private. This keeps one repository per domain.
-- **GitHub Free.** Create a separate public repository that holds only the contents of `docs/`, and serve Pages from it. The source stays here, private.
-
-Then:
+**Recommended: GitHub Pages with GitHub Pro on formandfieldmedia.** Pages can then serve this private repository, and only the selected folder is published. The Porkbun nameservers and the records in section 3 stay as they are.
 
 1. In the account settings (Settings, Pages, Verified domains), verify `torontotopmedia.ca`. GitHub shows a TXT record to add at Porkbun (host `_github-pages-challenge-formandfieldmedia`). Verify first so that no one else can claim the domain.
-2. In the repository settings, under Pages, choose "Deploy from a branch". For this repository, select `main` and `/docs`. For a separate public repository, select `main` and `/ (root)`. Confirm that the custom domain is `torontotopmedia.ca`.
+2. In the repository settings, under Pages, choose "Deploy from a branch", then select `main` and `/docs`. Confirm that the custom domain is `torontotopmedia.ca`.
 3. When DNS has resolved, tick "Enforce HTTPS". GitHub can take up to 24 hours to offer it.
+
+**Another host that connects to private GitHub repositories** also works. Set the publish directory to `docs` and leave the build command empty, since `docs/` is already built. That host's DNS records replace the ones in section 3. Do not change the nameservers without the owner's authorization.
 
 ## 3. Porkbun DNS records
 
