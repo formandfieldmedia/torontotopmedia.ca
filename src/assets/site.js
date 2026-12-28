@@ -307,7 +307,7 @@ $$('[data-form]').forEach((form) => {
   /* the answers as a ready-to-send email (direct-email mode, and the fallback when a form service refuses) */
   const draft = () => { const who = (form.elements.company && form.elements.company.value.trim()) || (form.elements.name && form.elements.name.value.trim()) || document.title.split(' | ')[0];
     const ref = ['division', 'page', 'landing_page', 'utm_source', 'utm_campaign'].map((n) => form.elements[n] && form.elements[n].value ? n + '=' + form.elements[n].value : '').filter(Boolean).join('; ');
-    const text = rows().map(([k, v]) => `${k}${fr ? ' ' : ''}: ${v}`).join('\n') + (ref ? `\n\n${fr ? 'Référence : ' : 'Reference: '}${ref}` : ''), subj = (fr ? 'Demande : ' : 'Enquiry: ') + who.slice(0, 80);
+    const text = `${fr ? 'Site web : ' : 'Website: '}${new URL(document.querySelector('link[rel=canonical]').href).host}\n${fr ? 'Langue : Français' : 'Language: English'}\n\n` + rows().map(([k, v]) => `${k}${fr ? ' ' : ''}: ${v}`).join('\n') + (ref ? `\n\n${fr ? 'Référence : ' : 'Reference: '}${ref}` : ''), site = new URL(document.querySelector('link[rel=canonical]').href).host, subj = `[${site}] ${fr ? 'Demande : ' : 'Enquiry: '}${who.slice(0, 80)}`;
     return { subj, text, url: `mailto:${form.dataset.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text.slice(0, 1800))}` }; };
   const copyBtn = (d) => { const cp = status.querySelector('[data-copy-enq]'); if (cp) cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(d.subj + '\n\n' + d.text); cp.textContent = fr ? 'Copié' : 'Copied'; } catch (er) { cp.textContent = fr ? 'Copie impossible' : 'Copy not available'; } }); };
   const send = async () => {

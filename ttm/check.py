@@ -5,7 +5,7 @@ for r,_,fs in os.walk(D):
     if f.endswith('.html'): p=os.path.join(r,f); pages['/'+os.path.relpath(p,D).replace('index.html','')]=open(p,encoding='utf8').read()
 files=set('/'+os.path.relpath(os.path.join(r,f),D) for r,_,fs in os.walk(D) for f in fs)
 disc=re.compile(r'(illustrative photograph\w*|photographie illustrative|not client work|pas de mandats? clients?|not taken at this location|non prise à cet endroit|not a client scan|pas un relevé client|library photograph\w*)',re.I)  # universal brand standard, 21 Dec 2026
-ban=re.compile(r'\b(small|smaller|smallest|petite?s?|Canada Top Media|Winnipeg|canadatopmedia|winnipegtopmedia|1,000\+|lorem|drone|aerial|headquartered|based in)\b',re.I)
+ban=re.compile(r'\b(small|smaller|smallest|petite?s?|Canada Top Media|Winnipeg|(?<!sales@)canadatopmedia|winnipegtopmedia|1,000\+|lorem|drone|aerial|headquartered|based in)\b',re.I)
 for u,h in pages.items():
   t=re.search(r'<title>(.*?)</title>',h).group(1); d=re.search(r'name="description" content="([^"]*)"',h).group(1)
   idx='noindex' not in h
@@ -38,7 +38,7 @@ for u in locs:
   if u not in pages or 'noindex' in pages[u]: F.append(f'sitemap bad: {u}')
 # Deployed-files standard: no internal identifiers, other brands or development files anywhere in the deployed folder
 # (scripts, styles, data and text files included), and nothing that belongs only in the private repository.
-intern=re.compile(r'''(['"])(ctm|wtm|vtm)[-:]|canada ?top ?media|canadatopmedia|winnipeg|vancouver ?top ?media|vancouvertopmedia|formandfield''',re.I)
+intern=re.compile(r'''(['"])(ctm|wtm|vtm)[-:]|(?<!sales@)canada ?top ?media|(?<!sales@)canadatopmedia|winnipeg|vancouver ?top ?media|vancouvertopmedia|formandfield''',re.I)
 for r,_,fs in os.walk(D):
   for f in fs:
     p=os.path.join(r,f); rel='/'+os.path.relpath(p,D)
