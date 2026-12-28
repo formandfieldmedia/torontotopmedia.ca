@@ -3,7 +3,7 @@ export const site = {
   name: 'Toronto Top Media',
   short: 'TTM',
   origin: 'https://torontotopmedia.ca',
-  email: 'sales@canadatopmedia.ca',
+  email: 'sales@torontotopmedia.ca',
   tagline: 'Commercial media production in Toronto.',
   tag: 'Multidisciplinary by design. Commercial by purpose. Technical by standard.',
   area: 'Toronto and the Greater Toronto Area',

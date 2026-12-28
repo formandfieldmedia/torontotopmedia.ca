@@ -12,7 +12,7 @@ npm run check:docs   # must report 0 faults
 
 `docs/` already holds the tested release of 22 December 2026. It contains `CNAME` (torontotopmedia.ca), `.nojekyll`, `404.html`, `_headers` (for hosts that read it), `sitemap.xml`, `robots.txt` and `llms.txt`.
 
-Without `TTM_FORM_ENDPOINT`, every enquiry form works in direct-email mode. The visitor reviews their answers, then their own email app opens a ready-to-send message to sales@canadatopmedia.ca. No form service is contacted and nothing is shown as sent. To connect a form service, rebuild with its endpoint:
+Without `TTM_FORM_ENDPOINT`, every enquiry form works in direct-email mode. The visitor reviews their answers, then their own email app opens a ready-to-send message to sales@torontotopmedia.ca. No form service is contacted and nothing is shown as sent. To connect a form service, rebuild with its endpoint:
 
 ```
 TTM_FORM_ENDPOINT=https://<form service endpoint> npm run build:docs
@@ -53,7 +53,7 @@ Do not add a wildcard record. These addresses come from GitHub's documentation f
 
 ### Sales mailbox (must be done before launch)
 
-Every enquiry form on the site addresses its email to sales@canadatopmedia.ca. This mailbox has not been verified. The DNS lookup for torontotopmedia.ca could not be completed on 22 December 2026. Check for an MX record before launch.
+Every enquiry form on the site addresses its email to sales@torontotopmedia.ca. This mailbox has not been verified. The DNS lookup for torontotopmedia.ca could not be completed on 22 December 2026. Check for an MX record before launch.
 
 If there is none, choose one of these, then wait for the record to resolve:
 
@@ -72,5 +72,5 @@ Delivery counts as verified only when test enquiries arrive in the sales inbox. 
 ## 4. After DNS resolves
 
 1. Open https://torontotopmedia.ca and https://www.torontotopmedia.ca. Both should load the site over HTTPS, and `www` should redirect to the root.
-2. Send a test enquiry from both the English and the French contact pages, from an address other than the sales mailbox, and confirm that both arrive at sales@canadatopmedia.ca. The mailbox or forwarding described under "Sales mailbox" must exist first.
+2. Send a test enquiry from both the English and the French contact pages, from an address other than the sales mailbox, and confirm that both arrive at sales@torontotopmedia.ca. The mailbox or forwarding described under "Sales mailbox" must exist first.
 3. Submit `https://torontotopmedia.ca/sitemap.xml` to Google Search Console and Bing Webmaster Tools, using your own accounts.
