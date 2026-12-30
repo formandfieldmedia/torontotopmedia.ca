@@ -19,26 +19,32 @@ import XIA from './x-insights-a.mjs';
 import XIB from './x-insights-b.mjs';
 import * as XC from './x-company.mjs';
 import XIE from './x-industries-existing.mjs';
+import CORE_PAGES, { CORE } from './core-services.mjs';
+import CORE_TEXT from './core-text.mjs';
+import * as K from '../offer/kit.mjs';
 import * as CPF from './commercial-priority.mjs';
 
 /* ── expansion: 15 services, 14 industries, 14 markets, 14 insights, 2 company pages per language ── */
-const XS = [...XSA, ...XSB, ...XSE, ...X27.services], XI = [...XIA, ...XIB];
+const XS = [...XSA, ...XSB, ...XSE, ...X27.services, ...CORE_PAGES], XI = [...XIA, ...XIB];
 const XIND = [...XIND0, ...X27.industries];
 for (const s of XS) { EN.services.push({ slug: s.slug, group: '', img: 'fog', related: s.related, ...s.en, x: s }); FRC.services[s.slug] = { fslug: s.fslug, ...s.fr }; }
-// Six pillars (hub first), in the owner's commercial order (21 Dec 2026): advertising, engineering, construction, corporate,
-// sports, product. Order sets numbering, menus, the services index and the footer. Fashion stays last.
+// Five core services lead every menu, list and page (core-services.mjs), video production first. The specialist services follow in
+// six groups, hub first: advertising, engineering, construction, corporate, sports, product.
 const PILLARS = [
-  ['advertising', 'advertising-commercials', ['video-production', 'television-commercials', 'national-advertising-campaigns', 'digital-social-advertising', 'out-of-home-advertising', 'commercial-cinematography', 'commercial-photography', 'creative-direction', 'financial-services-advertising', 'pharmaceutical-advertising', 'automotive-commercials']],
+  ['advertising', 'advertising-commercials', ['television-commercials', 'national-advertising-campaigns', 'digital-social-advertising', 'out-of-home-advertising', 'commercial-cinematography', 'creative-direction', 'financial-services-advertising', 'pharmaceutical-advertising', 'automotive-commercials']],
   ['engineering', 'engineering-media', ['engineering-project-films', 'technical-photography', 'engineering-pursuit-media', 'reality-capture']],
   ['construction', 'construction-media', ['industrial-media', 'aerospace-defence-communications', 'architectural-photography', 'real-estate-media']],
   ['corporate', 'corporate-media', ['corporate-brand-films', 'recruitment-campaigns', 'corporate-photography', 'event-media', 'investor-communications', 'brand-digital']],
   ['sports', 'sports-entertainment', []],
   ['product', 'product-consumer-brands', ['product-launches', 'food-beverage-advertising', 'retail-advertising', 'luxury-fashion-campaigns']],
 ];
-const PLBL = { en: { advertising: 'Advertising & commercial', engineering: 'Engineering media', product: 'Product & consumer brands', corporate: 'Corporate & enterprise', construction: 'Construction & industrial', sports: 'Sports & entertainment' }, fr: { advertising: 'Publicité et production commerciale', engineering: 'Médias d’ingénierie', product: 'Produits et marques', corporate: 'Entreprise et institutions', construction: 'Construction et industriel', sports: 'Sport et divertissement' } };
-{ const ord = PILLARS.flatMap(([p, h, l]) => [h, ...l].map((s) => [s, p])); const pos = Object.fromEntries(ord.map(([s], i) => [s, i])); const pil = Object.fromEntries(ord);
-  if (ord.length !== EN.services.length || EN.services.some((s) => pos[s.slug] === undefined)) throw new Error('pillar map does not cover every service');
-  EN.services.sort((a, b) => pos[a.slug] - pos[b.slug]); if (EN.services[0].slug !== 'advertising-commercials') throw new Error('Advertising & Commercials must lead the services'); CPF.assertServiceLead(['advertising-production', ...EN.services.slice(1).map((s) => s.slug)], 'service list'); /* Toronto's advertising hub is advertising-commercials */ for (const s of EN.services) { s.pillar = pil[s.slug]; s.group = PLBL.en[s.pillar]; FRC.services[s.slug].group = PLBL.fr[s.pillar]; } }
+const PLBL = { en: { core: 'Core service', advertising: 'Advertising & commercial', engineering: 'Engineering media', product: 'Product & consumer brands', corporate: 'Corporate & enterprise', construction: 'Construction & industrial', sports: 'Sports & entertainment' }, fr: { core: 'Service principal', advertising: 'Publicité et production commerciale', engineering: 'Médias d’ingénierie', product: 'Produits et marques', corporate: 'Entreprise et institutions', construction: 'Construction et industriel', sports: 'Sport et divertissement' } };
+{ const ord = [...CORE.map((c) => [c.slug, 'core']), ...PILLARS.flatMap(([p, h, l]) => [h, ...l].map((s) => [s, p]))]; const pos = Object.fromEntries(ord.map(([s], i) => [s, i])); const pil = Object.fromEntries(ord);
+  if (ord.length !== EN.services.length || EN.services.some((s) => pos[s.slug] === undefined)) throw new Error('service groups do not cover every service');
+  EN.services.sort((a, b) => pos[a.slug] - pos[b.slug]); if (EN.services[5].slug !== 'advertising-commercials') throw new Error('Advertising & Commercials must lead the specialist services');
+  CORE.forEach((c, i) => { const f = K.FIVE[i]; if (c.id !== f.id || c.n.join() !== f.n.join()) throw new Error(`core service ${i + 1} must be ${f.n.join(' / ')}`); });
+  for (const s of EN.services) { s.pillar = pil[s.slug]; s.group = PLBL.en[s.pillar]; FRC.services[s.slug].group = PLBL.fr[s.pillar]; }
+  Object.assign(EN.services.find((s) => s.slug === 'commercial-photography'), { name: 'Photography' }); FRC.services['commercial-photography'].name = 'Photographie'; }
 for (const x of XIND) { EN.industries.push({ slug: x.slug, img: 'towers', services: x.services, focus: x.en.focus, ...x.en, x }); FRC.industries[x.slug] = { fslug: x.fslug, ...x.fr }; }
 // The original ten sectors gain commercial applications, programs and their own questions.
 for (const x of EN.industries) if (XIE[x.slug]) { Object.assign(x, XIE[x.slug].en); Object.assign(FRC.industries[x.slug], XIE[x.slug].fr); }
@@ -114,6 +120,8 @@ const tjs = (await transform(fs.readFileSync('ttm/ttm.js', 'utf8') + '\n;{' + ['
 const tjsName = `ttm.${hash(tjs)}.js`; write(`assets/${tjsName}`, tjs);
 const cloud = (await transform(fs.readFileSync('src/assets/cloud.js', 'utf8'), { minify: true, format: 'esm', target: 'es2020' })).code;
 const cloudName = `cloud.${hash(cloud)}.js`; write(`assets/${cloudName}`, cloud);
+const xcss = fs.readFileSync('offer/x.css', 'utf8'), xcssName = `film.${hash(xcss)}.css`; write(`assets/${xcssName}`, xcss);
+const xjs = fs.readFileSync('offer/x.js', 'utf8'), xjsName = `film.${hash(xjs)}.js`; write(`assets/${xjsName}`, xjs);
 
 /* ── logo and icons ───────────────────────────────────────── */
 const LG = JSON.parse(fs.readFileSync('ttm/logo.json', 'utf8'));
@@ -179,7 +187,7 @@ const takeP = (c, o = 'l', avoid = new Set()) => {
 const takeC0 = (c, o = 'l') => { const P = POOL[c] || POOL.toronto; const a = P[o].length ? P[o] : P[o === 'p' ? 'l' : 'p']; const k = c + o; CUR[k] = (CUR[k] || 0); const id = a[CUR[k] % a.length]; CUR[k]++; return id; };
 const takeC = (c, o = 'l') => (c === 'toronto' ? takeC0(c, o) : takeP(c, o));
 const take = (o) => takeC('toronto', o);
-const PLAN = {}; // page key → photographs, identical in English and French
+const PLAN = JSON.parse(fs.readFileSync('ttm/photo-plan.json', 'utf8')); // page key → photographs, identical in English and French; written down so a new page never reshuffles the others
 const plan = (k, spec) => (PLAN[k] ??= spec.split('').map(take));
 // Category-aware plan: items like 'construction' or 'construction:p'.
 const planC = (k, list) => (PLAN['c:' + k] ??= (() => { const used = new Set(); return list.map((x) => { if (x[0] === '#') { if (!IMG[x.slice(1)]) throw new Error('unknown photo ' + x); used.add(x.slice(1)); return x.slice(1); } if (IMG[x] && !POOL[x]) return x; const [c, o] = x.split(':'); const id = c === 'toronto' ? takeC0(c, o || 'l') : takeP(c, o || 'l', used); used.add(id); return id; }); })());
@@ -217,12 +225,12 @@ const ALT = {}; for (const r of Object.values(R)) { ALT[r.en] = r.fr; ALT[r.fr] 
 
 /* ── interface strings ────────────────────────────────────── */
 const UI = {
-  en: { skip: 'Skip to content', home: 'Home', menu: 'Menu', close: 'Close', search: 'Search', index: 'Index', searchPh: 'Search services, industries and questions…', searchMenu: 'Search services and industries', primary: 'Primary', breadcrumb: 'Breadcrumb', cta: 'Discuss a project', company: 'Company', overview: 'Overview', ftWhere: 'Toronto and the Greater Toronto Area.', ftSvc: 'Services', ftInd: 'Industries', ftTor: 'Toronto', ftCo: 'Company', siteIndex: 'Site index', privacy: 'Privacy', filter: 'Filter results', lang: 'Language',
-    nav: [['Services', 'services'], ['Industries', 'industries'], ['Toronto & GTA', 'toronto'], ['Insights', 'insights'], ['Company', 'about'], ['Contact', 'contact']], groups: PILLARS.map(([p]) => PLBL.en[p]) },
-  fr: { ...FRC.ui, lang: 'Langue', nav: [['Services', 'services'], ['Industries', 'industries'], ['Toronto et GTA', 'toronto'], ['Ressources', 'insights'], ['Entreprise', 'about'], ['Contact', 'contact']], groups: PILLARS.map(([p]) => PLBL.fr[p]) },
+  en: { skip: 'Skip to content', home: 'Home', menu: 'Menu', close: 'Close', search: 'Search', index: 'Index', searchPh: 'Search services, industries and questions…', searchMenu: 'Search services and industries', primary: 'Primary', breadcrumb: 'Breadcrumb', cta: 'Discuss a project', company: 'Company', overview: 'Overview', ftWhere: 'Toronto and the Greater Toronto Area.', ftSvc: 'Services', special: 'Specialist services', plan: 'Plan a shoot', planLong: 'Plan a video shoot', seeBrief: 'See a production brief', allSvc: 'All services', production: 'Production', explore: 'Explore', ftInd: 'Industries', ftTor: 'Toronto', ftCo: 'Company', siteIndex: 'Site index', privacy: 'Privacy', filter: 'Filter results', lang: 'Language',
+    nav: [['Industries', 'industries'], ['Toronto & GTA', 'toronto'], ['Insights', 'insights'], ['Company', 'about'], ['Contact', 'contact']], groups: PILLARS.map(([p]) => PLBL.en[p]) },
+  fr: { ...FRC.ui, lang: 'Langue', special: 'Services spécialisés', plan: 'Planifier un tournage', planLong: 'Planifier un tournage', seeBrief: 'Voir un plan de production', allSvc: 'Tous les services', production: 'Production', explore: 'Explorer', nav: [['Industries', 'industries'], ['Toronto et GTA', 'toronto'], ['Ressources', 'insights'], ['Entreprise', 'about'], ['Contact', 'contact']], groups: PILLARS.map(([p]) => PLBL.fr[p]) },
 };
 const GROUPS = PILLARS.map(([, h, l]) => [h, ...l]);
-const NAV_IMG = ['fog', 'towers', 'lake', 'grid', 'waterfront', 'harbour'];
+const NAV_IMG = ['v280', 'wb3a997', 'ce7c08f', 'v015', 'w496c3d', 'towers', 'waterfront']; // the menu: five services, industries, Toronto
 
 /* ── shell ────────────────────────────────────────────────── */
 const arrow = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
@@ -250,6 +258,11 @@ function pic(slot, lang, { sizes = '100vw', eager = false, alt, defer = false } 
   return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(data:image/webp;base64,${m.lq})"></picture>`;
 }
 
+const ximg = (id, sizes = '100vw', pos = '50% 50%') => { const m = IMG[id]; return `<img src="/media/${m.base}-${m.ws.at(-2) || m.ws.at(-1)}.webp" srcset="${m.ws.map((w) => `/media/${m.base}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`; };
+const askFor = (lang) => (service, industry) => `${R.contact[lang]}?service=${service}${industry ? '&amp;industry=' + industry : ''}#f`;
+const CORE_IMG = { video: 'v280', web: 'wb3a997', fullstack: 'ce7c08f', photo: 'v015', print: 'w496c3d' };
+const corePic = (id, sizes) => ximg(CORE_IMG[id], sizes);
+
 function page({ lang, path: p, title, description, crumbs = [], body, jsonld = [], index = true, type = 'WebPage', cls = '', cat, home = false, sp = true, topic = '' }) {
   const fr = lang === 'fr', T = UI[lang], L = P[lang];
   const U = (k) => R[k][lang];
@@ -262,7 +275,11 @@ function page({ lang, path: p, title, description, crumbs = [], body, jsonld = [
   const robots = index ? `<link rel="canonical" href="${canonical}"><meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">` : '<meta name="robots" content="noindex, follow">';
   const hrefl = index && alt ? [['en-CA', fr ? alt : p], ['fr-CA', fr ? p : alt], ['x-default', fr ? alt : p]].map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${site.origin}${u}">`).join('') : '';
   const og = site.origin + '/og.jpg';
-  const navs = T.nav.map(([n, k]) => [n, U(k)]);
+  const navs = T.nav.map(([n, k]) => [n, U(k)]), ask = askFor(lang);
+  // the five core services as every page shows them; a specialist page belongs to one of them
+  const F5 = CORE.map((c, i) => ({ ...c, name: c.n[+fr], short: c.m[+fr], href: U('s:' + c.slug), act: K.FIVE[i].act[+fr] })), sk = topic.startsWith('service:') ? topic.slice(8) : '';
+  const own = F5.find((c) => c.slug === sk), kin = own || F5.find((c) => c.under.includes(sk)), cur5 = (c) => (c === own ? ' aria-current="page"' : c === kin ? ' aria-current="true"' : '');
+  const lead = home || own ? { t: home ? T.planLong : own.act, u: own ? '#f' : ask('video') } : { t: T.cta, u: U('contact') };
   const svcs = L.services, bySvc = Object.fromEntries(svcs.map((s) => [s.slug, s]));
   const enHref = fr ? alt || '/' : p === '/404.html' ? '/' : p, frHref = fr ? p : alt || '/fr/';
   const langNav = `<nav class="lang" aria-label="${T.lang}"><a href="${enHref}" hreflang="en" lang="en"${fr ? '' : ' aria-current="true"'}>EN</a><a href="${frHref}" hreflang="fr" lang="fr"${fr ? ' aria-current="true"' : ''}>FR</a></nav>`;
@@ -280,18 +297,18 @@ ${robots}${hrefl}
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/${fontName}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/${cssName}">
+<link rel="stylesheet" href="/assets/${cssName}">${body.includes('class="x-root"') ? `<link rel="stylesheet" href="/assets/${xcssName}">` : ''}
 ${[home ? ORG : null, home ? WEBSITE : null, webpage, ...jsonld].filter(Boolean).map(ld).join('\n')}
-<script src="/assets/${jsName}" defer></script><script src="/assets/${tjsName}" defer></script>
+<script src="/assets/${jsName}" defer></script>${body.includes('class="x-root"') ? `<script src="/assets/${xjsName}" defer></script>` : ''}<script src="/assets/${tjsName}" defer></script>
 </head>
-<body class="${cls}"${topic ? ` data-topic="${esc(topic)}"` : ''}>
+<body class="${cls}"${topic ? ` data-topic="${esc(topic)}"` : ''}${kin ? ` data-xw="${kin.id}"` : ''}${topic.startsWith('industry:') ? ` data-xk="${topic.slice(9)}"` : ''}>
 <a class="skip" href="#main">${T.skip}</a>
 <header class="hd">
   <a class="hd-b" href="${U('home')}" aria-label="${site.name}, ${T.home.toLowerCase()}">${mark}</a>
-  <nav class="hd-n" aria-label="${T.primary}">${navs.map(([n, u]) => `<a href="${u}"${cur(u)}>${n}</a>`).join('')}</nav>
+  <nav class="hd-n" aria-label="${T.primary}">${F5.map((c) => `<a href="${c.href}" aria-label="${c.name}"${cur5(c)}><span class="nl">${c.name}</span><span class="ns">${c.short}</span></a>`).join('')}<i class="hd-v" aria-hidden="true"></i>${navs.slice(0, 2).map(([n, u]) => `<a href="${u}"${cur(u)}>${n}</a>`).join('')}</nav>
   <div class="hd-r">
     <button class="hd-s" type="button" data-search aria-label="${T.search}">${icSearch}<span>${T.index}</span><kbd>/</kbd></button>
-    <a class="hd-c" href="${U('contact')}">${T.cta}</a>${langNav}
+    <a class="hd-c" href="${kin && kin.id !== 'video' ? ask(kin.id) : ask('video')}">${kin && kin.id !== 'video' ? T.cta : T.plan}</a>${langNav}
     <button class="hd-m" type="button" aria-expanded="false" aria-controls="mn" data-menu><span>${T.menu}</span><i aria-hidden="true"></i></button>
   </div>
 </header>
@@ -299,15 +316,19 @@ ${[home ? ORG : null, home ? WEBSITE : null, webpage, ...jsonld].filter(Boolean)
   <div class="mn-s" role="dialog" aria-modal="true" aria-label="${T.menu}">
     <div class="mn-s-h"><a class="mn-s-b" href="${U('home')}" aria-label="${site.name}">${mark}</a><button type="button" class="mn-s-x" data-menu-close aria-label="${T.close}">${icX}</button></div>
     <button type="button" class="mn-s-q" data-search data-menu-close>${icSearch}<span>${T.searchMenu}</span></button>
-    <p class="mono mn-s-l">${T.company}</p>
+    <p class="mono mn-s-l">${T.ftSvc}</p>
+    <ul class="mn-s-m mn-s-5">${F5.map((c, i) => `<li><a href="${c.href}"${cur5(c)}><span class="mono" aria-hidden="true">${pad(i + 1)}</span><span>${c.name}</span></a></li>`).join('')}</ul>
+    <p class="mono mn-s-l">${T.explore}</p>
     <ul class="mn-s-m"><li><a href="${U('home')}"${p === U('home') ? ' aria-current="page"' : ''}><span>${T.overview}</span></a></li>${navs.map(([n, u]) => `<li><a href="${u}"${cur(u)}><span>${n}</span></a></li>`).join('')}</ul>
+    <p class="mono mn-s-l">${T.special}</p>
     <div class="mn-s-g">${GROUPS.map((l, gi) => `<details><summary><span class="mono">${T.groups[gi]}</span><i>${l.length}</i></summary><ul>${l.map((s) => `<li><a href="${U('s:' + s)}">${bySvc[s].name}</a></li>`).join('')}</ul></details>`).join('')}</div>
-    <div class="mn-s-f"><a class="mn-s-c" href="${U('contact')}">${T.cta} ${arrow}</a><p><b>${site.name}</b><a href="mailto:${site.email}">${site.email}</a></p>${langNav}</div>
+    <div class="mn-s-f"><a class="mn-s-c" href="${ask('video')}">${T.planLong} ${arrow}</a><p><b>${site.name}</b><a href="mailto:${site.email}">${site.email}</a></p>${langNav}</div>
   </div>
   <div class="mn-in">
-    <nav class="mn-l" aria-label="${T.menu}"><ol>${navs.map(([n, u], i) => `<li><a href="${u}" data-pv="${i}"${cur(u)}><span class="num">${pad(i + 1)}</span>${n}</a></li>`).join('')}</ol></nav>
+    <nav class="mn-l" aria-label="${T.menu}"><ol>${F5.map((c, i) => `<li><a href="${c.href}" data-pv="${i}"${cur5(c)}><span class="num">${pad(i + 1)}</span>${c.name}</a></li>`).join('')}${navs.slice(0, 2).map(([n, u], i) => `<li><a href="${u}" data-pv="${i + 5}"${cur(u)}><span class="num" aria-hidden="true"></span>${n}</a></li>`).join('')}</ol></nav>
     <div class="mn-p" aria-hidden="true">${NAV_IMG.map((s, i) => `<figure class="${i === 0 ? 'on' : ''}" data-pv="${i}">${pic(s, lang, { sizes: '40vw', alt: '', defer: true })}</figure>`).join('')}</div>
-    <div class="mn-f"><a class="mn-cta" href="${U('contact')}">${T.cta} ${arrow}</a><p><a href="mailto:${site.email}">${site.email}</a></p><p class="mono">${L.tag}</p><button type="button" class="mn-x" data-menu-close>${T.close}</button></div>
+    <div class="mn-d">${[[T.special, [...PILLARS.map(([, h]) => [bySvc[h].name, U('s:' + h)]), [T.allSvc, U('services')]]], [T.production, [['approach', fr ? 'Approche' : 'Approach'], ['programs', XC.programs[lang].nav], ['licensing', XC.licensing[lang].nav], ['light', LIGHT[lang].nav]].map(([k, n]) => [n, U(k)])], [T.company, [['about', fr ? 'Entreprise' : 'Company'], ['agency', fr ? 'Partenariats d’agences' : 'Agency partnerships'], ['enterprise', fr ? 'Entreprises et approvisionnement' : 'Enterprise & procurement'], ['insights', XC.insightsHub[lang].nav], ['faq', 'Questions'], ['contact', 'Contact']].map(([k, n]) => [n, U(k)])]].map(([h, l]) => `<div><p class="mono">${h}</p><ul>${l.map(([n, u]) => `<li><a href="${u}"${u === p ? ' aria-current="page"' : ''}>${n}</a></li>`).join('')}</ul></div>`).join('')}</div>
+    <div class="mn-f"><a class="mn-cta" href="${ask('video')}">${T.planLong} ${arrow}</a><p><a href="mailto:${site.email}">${site.email}</a></p><p class="mono">${L.tag}</p><button type="button" class="mn-x" data-menu-close>${T.close}</button></div>
   </div>
 </div>
 <main id="main">
@@ -317,7 +338,7 @@ ${body}
 <footer class="ft">
   <div class="ft-t"><p class="ft-tag">${L.tag.split(/(?<=\.)\s+/).map((x) => `<span>${x}</span>`).join(' ')}</p><p class="mono">${L.tagline}<br>${T.ftWhere}</p></div>
   <div class="ft-c">
-    <nav aria-label="${T.ftSvc}"><p class="mono">${T.ftSvc}</p><ul>${PILLARS.map(([, h]) => `<li><a href="${U('s:' + h)}">${bySvc[h].name}</a></li>`).join('')}${['television-commercials', 'national-advertising-campaigns', 'automotive-commercials', 'corporate-brand-films', 'pharmaceutical-advertising', 'financial-services-advertising'].map((k) => `<li><a href="${U('s:' + k)}">${bySvc[k].name}</a></li>`).join('')}<li><a href="${U('services')}">${fr ? 'Tous les services' : 'All services'} →</a></li></ul></nav>
+    <nav aria-label="${T.ftSvc}"><p class="mono">${T.ftSvc}</p><ul>${F5.map((c) => `<li><a href="${c.href}">${c.name}</a></li>`).join('')}</ul><p class="mono ft-2">${T.special}</p><ul>${PILLARS.map(([, h]) => `<li><a href="${U('s:' + h)}">${bySvc[h].name}</a></li>`).join('')}${['television-commercials', 'national-advertising-campaigns', 'automotive-commercials', 'corporate-brand-films', 'pharmaceutical-advertising', 'financial-services-advertising'].map((k) => `<li><a href="${U('s:' + k)}">${bySvc[k].name}</a></li>`).join('')}<li><a href="${U('services')}">${T.allSvc} →</a></li></ul></nav>
     <nav aria-label="${T.ftInd}"><p class="mono">${T.ftInd}</p><ul>${L.industries.filter((x) => x.rank <= CPF.RANK.technology).map((x) => `<li><a href="${U('i:' + x.slug)}">${x.name}</a></li>`).join('')}<li><a href="${U('industries')}">${fr ? 'Toutes les industries' : 'All industries'} →</a></li></ul></nav>
     <nav aria-label="${T.ftTor}"><p class="mono">${T.ftTor}</p><ul><li><a href="${U('toronto')}">${fr ? 'Toronto et le Grand Toronto' : 'Toronto and the GTA'}</a></li>${XMK.map((m) => `<li><a href="${U('m:' + m.slug)}">${m[lang].name}</a></li>`).join('')}</ul></nav>
     <nav aria-label="${T.ftCo}"><p class="mono">${T.ftCo}</p><ul><li><a href="${U('about')}">${fr ? 'Entreprise' : 'Company'}</a></li><li><a href="${U('approach')}">${fr ? 'Approche' : 'Approach'}</a></li><li><a href="${U('programs')}">${XC.programs[lang].nav}</a></li><li><a href="${U('licensing')}">${XC.licensing[lang].nav}</a></li><li><a href="${U('light')}">${LIGHT[lang].nav}</a></li><li><a href="${U('agency')}">${fr ? 'Partenariats d’agences' : 'Agency partnerships'}</a></li><li><a href="${U('enterprise')}">${fr ? 'Entreprises et approvisionnement' : 'Enterprise & procurement'}</a></li><li><a href="${U('insights')}">${XC.insightsHub[lang].nav}</a></li><li><a href="${U('faq')}">Questions</a></li><li><a href="${U('contact')}">Contact</a></li>${L.pathways.map((x) => `<li><a href="${U('p:' + x.slug)}">${x.name}</a></li>`).join('')}<li><a href="mailto:${site.email}">${site.email}</a></li></ul></nav>
@@ -325,7 +346,7 @@ ${body}
   <a class="ft-m" href="${U('home')}" aria-label="${site.name}">${mark}</a>
   <div class="ft-b"><span>© <span data-yr>${YEAR}</span> ${site.name}</span><span class="mono">${L.tag}</span><span><a href="${U('sitemap')}">${T.siteIndex}</a> · <a href="${U('privacy')}">${T.privacy}</a></span></div>
 </footer>
-${sp ? `<a class="spc" data-sp href="${U('contact')}">${T.cta} ${arrow}</a>` : ''}
+${sp ? `<a class="spc" data-sp href="${lead.u}">${lead.t} ${arrow}</a>` : ''}
 <div class="pal" hidden role="dialog" aria-modal="true" aria-label="${T.search}">
   <div class="pal-b"><label class="pal-i">${icSearch}<span class="sr">${T.search}</span><input type="text" placeholder="${T.searchPh}" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="pal-l"></label><div class="pal-f" role="group" aria-label="${T.filter}"></div><ul id="pal-l" role="listbox"></ul></div>
 </div>
@@ -445,8 +466,6 @@ ${pts.join('')}<g><rect class="scan" x="40" y="40" width="40" height="320"/><lin
 
   /* home */
   {
-    const core = ['advertising-commercials', 'national-advertising-campaigns', 'engineering-media', 'construction-media', 'corporate-media', 'financial-services-advertising'];
-    const LBL = fr ? ['Publicité et messages', 'Campagnes nationales et internationales', 'Médias d’ingénierie', 'Construction et infrastructures', 'Entreprises et organisations', 'Banques et finance'] : ['Advertising & commercials', 'National & international campaigns', 'Engineering media', 'Construction & infrastructure', 'Corporate & enterprise', 'Banking & financial'];
     const feature = fr ? [
       ['Production commerciale', 'commercial-cinematography', 'Films de marque, publicité et cinématographie de produits, planifiés une fois et finalisés pour chaque diffusion.'],
       ['Construction et infrastructures', 'construction-media', 'Suivi d’avancement, accéléré à long terme et films d’étapes, de l’excavation à la remise.'],
@@ -470,7 +489,7 @@ ${pts.join('')}<g><rect class="scan" x="40" y="40" width="40" height="320"/><lin
     <h1 id="hh-h"><span class="mask"><span>Toronto.</span></span><span class="mask"><span>${t('In focus.', 'Au point.')}</span></span> <span class="hh-ld h1k">${t('Multidisciplinary commercial media production.', 'Production médiatique commerciale multidisciplinaire.')}</span></h1>
     <p class="hh-pf">${t('Creative excellence', 'Excellence créative')} <i aria-hidden="true">·</i> ${t('Technical precision', 'Précision technique')} <i aria-hidden="true">·</i> ${t('Commercial strategy', 'Stratégie commerciale')}</p>
     <a class="hh-cue mono" href="#advertising" aria-label="${t('Scroll to content', 'Défiler vers le contenu')}"><i aria-hidden="true"></i>${t('Scroll', 'Défiler')}</a>
-    <nav class="hh-sv" aria-label="${t('Core services', 'Services principaux')}"><ol>${core.map((s, i) => `<li><a href="${sUrl(bySvc[s])}"><span class="mono">${pad(i + 1)}</span>${LBL[i]}</a></li>`).join('')}</ol></nav>
+    <nav class="hh-sv hh-5" aria-label="${t('Core services', 'Services principaux')}"><ol>${CORE.map((c, i) => `<li><a href="${U('s:' + c.slug)}"><span class="mono">${pad(i + 1)}</span>${c.n[+fr]}</a></li>`).join('')}</ol></nav>
   </div>
 </section>
 ${adx()}
@@ -502,34 +521,43 @@ ${faqBlock(L.faq.slice(0, 5))}
   }
 
   /* services */
-  pg({ path: U('services'), title: t('Media Production Services in Toronto', 'Services de production médiatique à Toronto'), description: t('Advertising and commercial production, corporate and enterprise media, consumer brand campaigns, construction and industrial media and 3D capture in Toronto.', 'Production publicitaire et commerciale, médias d’entreprise, campagnes de produits et de marques, médias de chantier et industriels et capture 3D à Toronto.'), crumbs: [H, ['Services', U('services')]], cat: 'Index', type: 'CollectionPage',
-    body: `<section class="pt"><p class="mono">Services</p><h1><span class="mask"><span>${t('One team.', 'Une équipe.')}</span></span><span class="mask"><span>${t('Every discipline.', 'Toutes les disciplines.')}</span></span></h1><p class="lede">${t(`${services.length} services in six production pillars, led by advertising and commercial production. Each is commissioned on its own, combined into one production or delivered as a long-term program.`, `${services.length} services répartis en six piliers de production, menés par la publicité et la production commerciale. Chacun se commande seul, combiné en une seule production ou livré en programme à long terme.`)}</p></section>
-${ixList(t('Five pillars.', 'Cinq piliers.'), t('Hover or tap a pillar to see it. Every service within it is listed below.', 'Survolez ou touchez un pilier pour le voir. Chaque service qui en fait partie est présenté plus bas.'), PILLARS.map(([, h]) => bySvc[h]).map((x) => ({ href: sUrl(x), name: x.name, kicker: x.kicker, img: SVP(x.slug)[0] })))}
+  // the enquiry of the shared sections: this site's own address, brand, market and language travel in every message
+  const enq = (pre = '') => K.enquiry({ lang, pre, email: site.email, brand: site.name, subj: `[${site.name}] ${t('Project enquiry', 'Demande de projet')}`,
+    origin: [[t('Website', 'Site Web'), new URL(site.origin).host], [t('City', 'Ville'), 'Toronto'], ['Province', 'Ontario'], [t('Language', 'Langue'), t('English', 'Français')]].map(([a, b]) => a + t(': ', '\u00a0: ') + b).join('\n'),
+    industries: EN.industries.map((x) => [x.slug, [x.name, FRC.industries[x.slug].name]]),
+    specs: EN.services.slice(CORE.length).map((s) => [s.slug, [s.name, FRC.services[s.slug].name], CORE.filter((c) => ['video', 'photo'].includes(c.id) && c.under.includes(s.slug)).map((c) => c.id).join(' ') || 'video photo']),
+    privacy: `${t('What you type stays in this browser tab until you send it.', 'Ce que vous écrivez reste dans cet onglet jusqu’à l’envoi.')} <a href="${U('privacy')}">${T.privacy}</a>` }).replace(' data-form="contact"', '');
+  const ask = askFor(lang), coreUrl = (id) => U('s:' + CORE.find((c) => c.id === id).slug), special = services.length - CORE.length;
+  pg({ path: U('services'), title: t('Video, Web, Photography and Print Services in Toronto', 'Services vidéo, Web, photo et impression à Toronto'), description: t('Video production, web development, full-stack development, photography and printing services in Toronto, with specialist production services behind each one.', 'Production vidéo, développement Web, développement Web full stack, photographie et services d’impression à Toronto, avec des services spécialisés derrière chacun.'), crumbs: [H, ['Services', U('services')]], cat: 'Index', type: 'CollectionPage',
+    body: `<section class="pt"><p class="mono">Services</p><h1><span class="mask"><span>${t('One team.', 'Une équipe.')}</span></span><span class="mask"><span>${t('Every discipline.', 'Toutes les disciplines.')}</span></span></h1><p class="lede">${t('Five services, with the film in front. Commission one of them, or let one team carry the job from the first script to the printed piece.', 'Cinq services, le film en tête. Commandez-en un seul, ou confiez tout à une même équipe, du premier scénario à l’imprimé.')}</p></section>
+${K.five({ lang, n: 1, url: coreUrl, ask, pic: corePic, h: t('Five services. Film first.', 'Cinq services. Le film d’abord.'), p: t('Each one has its own page, its own example and its own way to start.', 'Chacun a sa page, son exemple et sa façon de commencer.') })}
+<section class="st rv" id="specialist"><p class="mono">${T.special}</p><p class="st-t">${t(`${special} specialist services stand behind the five, led by advertising and commercials. Each has its own page.`, `${special} services spécialisés se trouvent derrière les cinq, la publicité et les messages en tête. Chacun a sa page.`)}</p></section>
 ${GROUPS.map((l, gi) => `<section class="sq tl tr" aria-label="${T.groups[gi]}"><header class="sq-h"><h2>${T.groups[gi]}</h2></header><ul class="sv">${l.map((s) => bySvc[s]).map((s) => `<li class="rv"><a href="${sUrl(s)}"><b>${s.name}</b><span>${esc(s.lede)}</span>${arrow}</a></li>`).join('')}</ul></section>`).join('')}
 ${tband(plan('services', 'l')[0], t('One team. Every discipline.', 'Une équipe. Toutes les disciplines.'))}
 ${cta()}` });
 
+  const GAL_RIGHT = new Set(PLAN.right);
   services.forEach((s, n) => {
-    const inds = industries.filter((x) => x.services.includes(s.slug));
+    const core = CORE.find((c) => c.slug === s.slug), X = core && CORE_TEXT[core.id][lang];
+    const inds = industries.filter((x) => (s.x && s.x.inds ? s.x.inds.includes(x.slug) : x.services.includes(s.slug)));
     const doc = s.x ? s.x.path : ['construction-media', 'reality-capture', 'industrial-media'].includes(s.slug) ? 'documentation' : ['advertising-commercials', 'product-consumer-brands', 'sports-entertainment', 'commercial-cinematography'].includes(s.slug) ? 'advertising' : 'production';
-    const go = `${U('p:' + doc)}?division=${s.slug}${s.ptype ? '&amp;type=' + encodeURIComponent(s.ptype) : ''}`;
-    const body = `<section class="dv dv-a" aria-labelledby="dv-h"><div class="dv-m">${pic(SVP(s.slug)[0], lang, { eager: true, sizes: '(min-width:900px) 50vw, 100vw' })}</div><div class="dv-t"><p class="mono">Service ${String(n + 1).padStart(3, '0')} · ${s.group}</p><h1 id="dv-h">${s.name} <span class="h1k">${esc(s.title)}</span></h1><p class="lede">${esc(s.lede)}</p></div></section>
-<nav class="toc" aria-label="${t('On this page', 'Sur cette page')}"><p class="mono">${t('On this page', 'Sur cette page')}</p><ol>${[['ov', t('Overview', 'Aperçu')], ...(s.problem ? [['bx', t('The brief', 'Le mandat')]] : []), ['sc', t('Scope', 'Portée')], ['qa', t('Commissioning', 'Commande')], ['faq', 'Questions']].map(([a, b], i) => `<li><a href="#${a}"><span class="num">${pad(i + 1)}</span>${b}</a></li>`).join('')}</ol></nav>
-<section class="st rv"><p class="mono">${String(n + 1).padStart(3, '0')}</p><p class="st-t">${esc(s.kicker)}</p></section>
+    const go = core ? '#f' : `${U('p:' + doc)}?division=${s.slug}${s.ptype ? '&amp;type=' + encodeURIComponent(s.ptype) : ''}`;
+    const body = `<section class="dv dv-a" aria-labelledby="dv-h"><div class="dv-m">${pic(SVP(s.slug)[0], lang, { eager: true, sizes: '(min-width:900px) 50vw, 100vw' })}</div><div class="dv-t"><p class="mono">${core ? pad(n + 1) : `Service ${String(n + 1).padStart(3, '0')}`} · ${s.group}</p><h1 id="dv-h">${s.name} <span class="h1k">${esc(s.title)}</span></h1><p class="lede">${esc(s.lede)}</p>${core ? `<p class="dv-go"><a class="bt" href="#f">${K.FIVE.find((f) => f.id === core.id).act[+fr]} ${arrow}</a></p>` : ''}</div></section>
+<nav class="toc" aria-label="${t('On this page', 'Sur cette page')}"><p class="mono">${t('On this page', 'Sur cette page')}</p><ol>${[...(core ? [['ex', t('Example', 'Exemple')]] : []), ['ov', t('Overview', 'Aperçu')], ...(s.problem ? [['bx', t('The brief', 'Le mandat')]] : []), ['sc', t('Scope', 'Portée')], ['qa', t('Commissioning', 'Commande')], ['faq', 'Questions']].map(([a, b], i) => `<li><a href="#${a}"><span class="num">${pad(i + 1)}</span>${b}</a></li>`).join('')}</ol></nav>
+${core ? K.raw(`<section class="sec nb"><div class="wrap qa"><h2 class="h2">${esc(X.q)}</h2><p class="lede">${esc(X.a)}</p></div></section>`) + `<div id="ex">${K.example({ lang, id: core.id })}</div>` : `<section class="st rv"><p class="mono">${String(n + 1).padStart(3, '0')}</p><p class="st-t">${esc(s.kicker)}</p></section>`}
 <section class="sq pr" id="ov" aria-labelledby="ov-h"><header class="sq-h"><h2><span id="ov-h">${t('Overview', 'Aperçu')}</span></h2></header><div class="pr-b">${s.body.map((x) => `<p>${esc(x)}</p>`).join('')}${s.note ? `<p class="mono">${esc(s.note)}</p>` : ''}</div></section>
-${(() => { const ph = SVP(s.slug); return tgal([ph[3], ph[1], ph[2]], esc(s.kicker), n % 2 === 1); })()}
-${seq(SVP(s.slug).slice(4).concat(planC('st:' + s.slug, [SV_CATS[s.slug][0], SV_CATS[s.slug][1], SV_CATS[s.slug][0]])), t('In frame.', 'En image.'), s.name)}
+${(() => { const ph = SVP(s.slug); return tgal([ph[3], ph[1], ph[2]], esc(s.kicker), GAL_RIGHT.has(s.slug)); })()}
+${s.x && s.x.inds ? '' : seq(SVP(s.slug).slice(4).concat(planC('st:' + s.slug, [SV_CATS[s.slug][0], SV_CATS[s.slug][1], SV_CATS[s.slug][0]])), t('In frame.', 'En image.'), s.name)}
 ${s.slug === 'reality-capture' ? tdm() : ''}
 ${s.problem ? `<section class="sq cbx" id="bx" aria-labelledby="bx-h"><header class="sq-h"><h2><span id="bx-h">${t('The commercial brief', 'Le mandat commercial')}</span></h2><p>${t('Who commissions it, what it solves and how it is produced.', 'Qui le commande, ce qu’il résout et comment il est produit.')}</p></header><div class="mtx-w"><table class="mtx cbx-t"><caption class="vh">${t('The commercial brief', 'Le mandat commercial')}</caption><tbody>${[[t('Who commissions it', 'Qui le commande'), list(s.forWho)], [t('The problem it solves', 'Le problème résolu'), esc(s.problem)], [t('What a production involves', 'Ce qu’une production comprend'), esc(s.scale)], [t('As an ongoing program', 'En programme continu'), `${esc(s.recurring)} <a class="ln" href="${U('programs')}">${XC.programs[lang].nav} ${arrow}</a>`]].map(([a, b], i) => `<tr><th scope="row"><span class="num">${pad(i + 1)}</span>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div><p class="sq-l cbx-a"><a class="bt" href="${go}">${t('Start a brief', 'Amorcer un mandat')} ${arrow}</a><a class="ln" href="${U('licensing')}">${XC.licensing[lang].nav} ${arrow}</a></p></section>` : ''}
 ${s.steps ? `<section class="sq gd tl tr" aria-labelledby="st-h-${s.slug}"><header class="sq-h"><h2><span id="st-h-${s.slug}">${t('How it is produced', 'Comment c’est produit')}</span></h2></header><ol class="gd-l">${s.steps.map(([h, x], i) => `<li class="rv"><span class="num">${pad(i + 1)}</span><h3>${esc(h)}</h3><p>${esc(x)}</p></li>`).join('')}</ol></section>` : ''}
 ${['television-commercials', 'national-advertising-campaigns', 'digital-social-advertising', 'out-of-home-advertising'].includes(s.slug) ? fmx(SVP(s.slug)[2]) : ''}
 ${s.groups ? `<section class="sq agr" aria-labelledby="agr-h"><header class="sq-h"><h2><span id="agr-h">${t('Capabilities', 'Champs d’intervention')}</span></h2><p>${t('Creative production only. Media planning, buying and placement remain with the brand or its agency.', 'Production créative seulement. La planification, l’achat et le placement média restent du ressort de la marque ou de son agence.')}</p></header><ol class="agr-l">${s.groups.map(([h, xs], i) => `<li class="tr"><span class="num">${pad(i + 1)}</span><h3>${h}</h3><ul>${xs.map((x) => `<li>${x}</li>`).join('')}</ul></li>`).join('')}</ol></section>${procx()}${fmx(SVP(s.slug)[0])}<section class="sq ain" aria-labelledby="ain-h"><header class="sq-h"><h2><span id="ain-h">${t('For agencies and brands.', 'Pour les agences et les marques.')}</span></h2><p>${t('Production partner to advertising, creative and public relations agencies, and direct production for brand, marketing and communications teams. Sectors include automotive, retail and consumer brands, technology and telecommunications, financial services, real estate, hospitality, sport, manufacturing, construction and engineering, healthcare, education, energy and professional services.', 'Partenaire de production des agences de publicité, de création et de relations publiques, et production directe pour les équipes de marque, de marketing et de communication. Les secteurs comprennent l’automobile, le commerce de détail et les marques de consommation, la technologie et les télécommunications, les services financiers, l’immobilier, l’hôtellerie, le sport, la fabrication, la construction et l’ingénierie, la santé, l’éducation, l’énergie et les services professionnels.')}</p></header><p class="sq-l"><a class="bt" href="${U('p:advertising')}">${t('Request a production proposal', 'Demander une proposition de production')} ${arrow}</a></p></section>` : ''}
-<section class="sq tl tr" id="sc" aria-labelledby="sc-h"><header class="sq-h"><h2><span id="sc-h">${t('Scope', 'Portée')}</span></h2><p>${t(`${s.scope.length} services within ${s.name.toLowerCase()}.`, `${s.scope.length} services en ${s.name.toLowerCase()}.`)}</p></header><ol class="sc">${s.scope.map((x, i) => `<li class="rv"><a href="${U('contact')}?path=${doc}&amp;division=${s.slug}&amp;about=${encodeURIComponent(x)}"><span class="num">${pad(i + 1)}</span>${esc(x)}${arrow}</a></li>`).join('')}</ol></section>
-<section class="sq" id="qa" aria-labelledby="qa-h"><header class="sq-h"><h2><span id="qa-h">${t('Commissioning', 'Commande')}</span></h2></header><dl class="qa"><div class="rv"><dt>${t('What it is', 'De quoi il s’agit')}</dt><dd>${esc(s.lede)}</dd></div><div class="rv"><dt>${t('Designed for', 'Conçu pour')}</dt><dd>${list(s.forWho)}</dd></div><div class="rv"><dt>${t('Requirements we accommodate', 'Exigences prises en charge')}</dt><dd>${list(s.requirements)}</dd></div><div class="rv"><dt>${t('Deliverables', 'Livrables')}</dt><dd>${list(s.deliverables)}</dd></div><div class="rv"><dt>${t('Where', 'Où')}</dt><dd>${L.area}. <a class="ln" href="${U('toronto')}">${t('Coverage', 'Territoire')} ${arrow}</a></dd></div></dl></section>
+<section class="sq tl tr" id="sc" aria-labelledby="sc-h"><header class="sq-h"><h2><span id="sc-h">${t('Scope', 'Portée')}</span></h2><p>${core ? t(`${s.scope.length} kinds of assignment. Choose one to start an enquiry about it.`, `${s.scope.length} types de mandats. Choisissez-en un pour commencer une demande.`) : t(`${s.scope.length} services within ${s.name.toLowerCase()}.`, `${s.scope.length} services en ${s.name.toLowerCase()}.`)}</p></header><ol class="sc">${s.scope.map((x, i) => `<li class="rv"><a href="${core ? `${U('contact')}?service=${core.id}&amp;about=${encodeURIComponent(x)}#f` : `${U('p:' + doc)}?division=${s.slug}&amp;about=${encodeURIComponent(x)}`}"><span class="num">${pad(i + 1)}</span>${esc(x)}${arrow}</a></li>`).join('')}</ol></section>
+<section class="sq" id="qa" aria-labelledby="qa-h"><header class="sq-h"><h2><span id="qa-h">${t('Commissioning', 'Commande')}</span></h2></header><dl class="qa">${(core ? [[t('Designed for', 'Conçu pour'), list(s.forWho)], [t('What is included', 'Ce qui est compris'), list(X.incl)], [t('What you receive', 'Ce que vous recevez'), list(s.deliverables)], [t('What we settle first', 'Ce que nous réglons d’abord'), list(X.dep)], [t('Requirements we accommodate', 'Exigences prises en charge'), list(s.requirements)], [t('Not included', 'Non compris'), list(X.excl)]] : [[t('What it is', 'De quoi il s’agit'), esc(s.lede)], [t('Designed for', 'Conçu pour'), list(s.forWho)], [t('Requirements we accommodate', 'Exigences prises en charge'), list(s.requirements)], [t('Deliverables', 'Livrables'), list(s.deliverables)]]).map(([a, b]) => `<div class="rv"><dt>${a}</dt><dd>${b}</dd></div>`).join('')}<div class="rv"><dt>${t('Where', 'Où')}</dt><dd>${L.area}. <a class="ln" href="${U('toronto')}">${t('Coverage', 'Territoire')} ${arrow}</a></dd></div></dl></section>
 ${faqBlock(s.faq)}
-<section class="kg" aria-labelledby="kg-h"><h2 class="mono" id="kg-h">${t('Connected', 'Liens')}</h2><div class="kg-g"><div class="rv"><p class="mono">${t('Related services', 'Services connexes')}</p><ul>${s.related.map((r) => `<li><a href="${sUrl(bySvc[r])}">${bySvc[r].name}</a></li>`).join('')}</ul></div>${inds.length ? `<div class="rv"><p class="mono">Industries</p><ul>${inds.map((x) => `<li><a href="${iUrl(x)}">${x.name}</a></li>`).join('')}</ul></div>` : ''}<div class="rv"><p class="mono">${t('Start', 'Commencer')}</p><ul>${pathways.map((x) => `<li><a href="${pUrl(x)}">${x.name}</a></li>`).join('')}</ul></div></div></section>
-${tband(SVP(s.slug)[1], esc(s.name), L.area)}
-${cta(t(`Discuss ${s.name.toLowerCase()}.`, 'Parlons de votre projet.'), t('Every project is scoped and quoted individually. Send the objective, the location and the dates.', 'Chaque projet est défini et chiffré individuellement. Indiquez l’objectif, le lieu et les dates.'), go)}`;
+<section class="kg${core ? ' kg-x' : ''}" aria-labelledby="kg-h"><h2 class="mono" id="kg-h">${t('Connected', 'Liens')}</h2><div class="kg-g">${core && core.under.length ? `<div class="rv"><p class="mono">${T.special}</p><ul>${core.under.map((r) => `<li><a href="${sUrl(bySvc[r])}">${bySvc[r].name}</a></li>`).join('')}</ul></div>` : ''}<div class="rv"><p class="mono">${t('Related services', 'Services connexes')}</p><ul>${s.related.map((r) => `<li><a href="${sUrl(bySvc[r])}">${bySvc[r].name}</a></li>`).join('')}</ul></div>${inds.length ? `<div class="rv"><p class="mono">Industries</p><ul>${inds.map((x) => `<li><a href="${iUrl(x)}">${x.name}</a></li>`).join('')}</ul></div>` : ''}${core ? '' : `<div class="rv"><p class="mono">${t('Start', 'Commencer')}</p><ul>${pathways.map((x) => `<li><a href="${pUrl(x)}">${x.name}</a></li>`).join('')}</ul></div>`}</div></section>
+${core ? enq(core.id) : tband(SVP(s.slug)[1], esc(s.name), L.area) + cta(t(`Discuss ${s.name.toLowerCase()}.`, 'Parlons de votre projet.'), t('Every project is scoped and quoted individually. Send the objective, the location and the dates.', 'Chaque projet est défini et chiffré individuellement. Indiquez l’objectif, le lieu et les dates.'), go)}`;
     pg({ path: sUrl(s), title: s.title, description: s.desc, crumbs: [H, ['Services', U('services')], [s.name, sUrl(s)]], body, cat: 'Services', topic: 'service:' + s.slug, jsonld: [{ '@context': 'https://schema.org', '@type': 'Service', name: s.title, serviceType: s.name, description: s.desc, inLanguage: fr ? 'fr-CA' : 'en-CA', provider: { '@id': ORG_ID }, areaServed: [{ '@type': 'City', name: 'Toronto' }, { '@type': 'AdministrativeArea', name: 'Greater Toronto Area' }], hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.scope.map((x) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: x } })) } }, faqLd(s.faq)] });
   });
 

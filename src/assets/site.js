@@ -699,7 +699,7 @@ document.addEventListener('input', (e) => { const t = e.target; if (!t.classList
   if (sp && 'IntersectionObserver' in window) {
     document.body.classList.add('has-sp');
     const seen = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); sp.classList.toggle('off', seen.size > 0); }, { rootMargin: '0px 0px -8% 0px' });
-    $$('form.fm, form.pl, .ft, .cl, .hh-go, .tl-a, .tl-r, .cl-a').forEach((el) => io.observe(el));
+    $$('form.fm, form.pl, .x-enq, .ft, .cl, .hh-go, .tl-a, .tl-r, .cl-a').forEach((el) => io.observe(el));
     // never over text being read: hidden on the first screen and while scrolling down; shown when the reader scrolls back up
     let lastY = window.scrollY, ticking = false;
     const dir = () => { const y = window.scrollY; sp.classList.toggle('rd', y < window.innerHeight * 0.9 || y > lastY + 2); if (Math.abs(y - lastY) > 2) lastY = y; ticking = false; };

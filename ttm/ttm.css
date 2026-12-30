@@ -643,3 +643,43 @@ html.ttc-on .adx-s.lens{cursor:none}
 .mn-p .tpx b,.tx .tpx b{display:none}
 .adx .tpx,.vs .tpx,.hh .tpx,.fmx .tpx,.mn-p .tpx{aspect-ratio:auto}
 .dv-m{min-width:0}.dv-m .tpx,.hh .tpx{aspect-ratio:auto}
+
+/* ── Five core services: header, menu, drawer, opening strip, footer ── */
+.hd-n .nl{display:none}
+.hd-n .hd-v{width:1px;height:14px;align-self:center;background:currentColor;opacity:.32;flex:none}
+@media (min-width:1700px){.hd-n .nl{display:inline}.hd-n .ns{display:none}}
+.mn-l a{font-size:clamp(28px,min(3.7vw,6svh),66px)!important}
+.mn.open .mn-l li:nth-child(7){animation-delay:.38s}
+.mn-l .num{min-width:1.6em}
+.mn-d{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mn-d ul{list-style:none;margin:0;padding:0}
+.mn-d div:first-child ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+.mn-s-5 a .mono{width:1.7em;flex:none;font-size:11px;color:#595959}
+.mn-s-5 a span+span{font-weight:600}
+.ft-c .ft-2{margin-top:30px}
+/* opening: five services on one line, film first; on phones the film takes the whole width */
+@media (min-width:900px){
+.hh-5 ol{grid-template-columns:repeat(5,minmax(0,1fr));width:auto;max-width:none}
+.hh-5 ol li:nth-child(n){border-right:1px solid rgba(255,255,255,.35);border-bottom:0;padding-right:0}
+.hh-5 ol li:nth-child(5n){border-right:0}
+.hh-5 ol li:nth-child(n) a{flex-direction:column;gap:6px;padding:14px clamp(10px,1.3vw,22px) 12px;font-size:clamp(16px,1.36vw,25px);line-height:1.12}
+.hh-5 ol li:first-child a{padding-left:0}
+}
+@media (max-width:700px){
+.hh-5 li:first-child{grid-column:1/-1}
+.hh-5 ol li:nth-child(even){border-right:1px solid rgba(255,255,255,.22)}
+.hh-5 ol li:nth-child(odd){border-right:0}
+.hh-5 ol li:nth-child(even) a{padding-left:0}
+.hh-5 ol li:nth-child(odd) a{padding-left:12px}
+.hh-5 ol li:first-child a{padding-left:0}
+}
+.dv-go{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(20px,2.2vw,34px) 0 0}
+
+/* ── Shared sections inside this site's grid ──────────────── */
+main .x-root{--gx:clamp(20px,4vw,64px)}
+.x-root{scroll-margin-top:68px}
+main:has(>.x-root:last-child)+.ft{margin-top:0;border-top:1px solid #2a2a2a}
+.kg.kg-x{padding-bottom:var(--sy)}
+#ex{scroll-margin-top:110px}
+.dv-go .bt,.hh-go .bt:not(.bt-o){background:#e10600;border-color:#e10600;color:#fff}
+.dv-go .bt:hover,.hh-go .bt:not(.bt-o):hover{background:#fff;border-color:#fff;color:#0b0b0b}

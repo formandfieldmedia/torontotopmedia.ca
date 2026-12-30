@@ -325,7 +325,7 @@
   const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
   setTimeout(() => d.querySelectorAll('.wrv,.rv-i').forEach((e) => e.classList.add('in')), 4000);
   d.querySelectorAll('main h2').forEach((h) => {
-    if (h.closest('.hh,.adx,.fin,.pst') || h.querySelector('.mask,a,svg,b')) return;
+    if (h.closest('.hh,.adx,.fin,.pst,.x-root') || h.querySelector('.mask,a,svg,b')) return;
     const txt = h.textContent.replace(/\s+/g, ' ').trim(); if (!txt) return;
     let w = 0;
     const walk = (n) => [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = d.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) { f.appendChild(d.createTextNode(' ')); return; } const o = d.createElement('span'); o.className = 'wr'; o.setAttribute('aria-hidden', 'true'); const i = d.createElement('span'); i.style.setProperty('--w', w++); i.textContent = p; o.appendChild(i); f.appendChild(o); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
@@ -401,4 +401,14 @@
     step(t); } }).observe(d.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
   // after the page has loaded, the slide after each current one is fetched in the background
   addEventListener('load', () => setTimeout(() => d.querySelectorAll('.adx-s figure.on, .vs-s figure.on, .tx-s figure.on, .tx-l li.on').forEach(step), 1200));
+})();
+
+// What the visitor looked at opens the enquiry: the service and the industry of the last page read, and the thing or place pressed.
+(() => {
+  const d = document, b = d.body, keep = (k, v) => { try { if (v) sessionStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+  keep('tm-w', b.dataset.xw); keep('tm-k', b.dataset.xk); if (!/\/contact\//.test(location.pathname)) keep('tm-from', location.pathname);
+  const f = d.querySelector('form[data-enq]'), q = new URLSearchParams(location.search); if (!f) return;
+  const put = (n, v) => { const el = f.elements[n]; if (el && v && !el.value) { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } };
+  put('place', q.getAll('loc').join(', ').slice(0, 120));
+  const ab = (q.get('about') || '').slice(0, 160); if (ab) put('message', (d.documentElement.lang.startsWith('fr') ? 'Objet : ' : 'Regarding: ') + ab + '\n\n');
 })();

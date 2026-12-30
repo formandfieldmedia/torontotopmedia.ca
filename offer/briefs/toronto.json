@@ -1,0 +1,253 @@
+{
+ "id": "toronto",
+ "sectors": [
+  {
+   "key": "advertising-agencies-brands",
+   "service": "video",
+   "n": [
+    "Advertising",
+    "Publicité"
+   ],
+   "buyer": [
+    "A creative agency and its client’s brand director",
+    "Une agence de création et la direction de marque de son client"
+   ],
+   "question": [
+    "People quoted our last spot and forgot whose it was. How do we fix that?",
+    "On cite notre dernier message sans se rappeler qui l’a signé. Comment corriger ça?"
+   ],
+   "film": [
+    "Somebody leaves the product on a streetcar seat. For eleven stops nobody takes it and everyone looks after it: a student shifts her bag, a man glares at a curious hand, a child salutes. At the end of the line the operator turns round and speaks the only word in the film. It is the brand’s name.",
+    "Quelqu’un oublie le produit sur un siège de tramway. Pendant onze arrêts, personne ne le prend et tout le monde le surveille : une étudiante déplace son sac, un homme fixe une main trop curieuse, un enfant le salue. Au terminus, la conductrice se retourne et dit le seul mot du film : le nom de la marque."
+   ],
+   "plan": [
+    "A working streetcar belongs to the transit agency and its riders, so we first ask whether one can be hired overnight. If not, the interior is built on a stage and the street is filmed through the window beforehand. Street work between 11 p.m. and 7 a.m. needs an exemption.",
+    "Un tramway en service appartient au transporteur et à ses usagers : nous demandons d’abord s’il peut se louer la nuit. Sinon, l’intérieur se construit en studio et la rue se filme d’avance par la fenêtre. Entre 23 h et 7 h, un tournage de rue exige une exemption."
+   ],
+   "get": [
+    "A 30-second spot, eleven six-second versions, one for each stop, vertical cuts from the seat’s point of view, and stills for transit shelters.",
+    "Un message de 30 secondes, onze versions de six secondes, une par arrêt, des montages verticaux du point de vue du siège et des photos pour les abribus."
+   ],
+   "act": [
+    "Bring us the product",
+    "Nous apporter le produit"
+   ]
+  },
+  {
+   "key": "banking-financial-services",
+   "service": "video",
+   "n": [
+    "Finance",
+    "Finance"
+   ],
+   "buyer": [
+    "The marketing and compliance leads of an asset manager",
+    "Le marketing et la conformité d’un gestionnaire d’actifs"
+   ],
+   "question": [
+    "How do we talk to investors after a bad quarter without hiding behind a chart?",
+    "Comment parler aux investisseurs après un mauvais trimestre sans se cacher derrière un graphique?"
+   ],
+   "film": [
+    "A portfolio manager drafts the morning note with a pen. She strikes out a line that says nothing, then another. A compliance reviewer, on camera for once, strikes out a third and explains why. Four sentences are left. She reads them aloud, to us, before the market opens.",
+    "Une gestionnaire de portefeuille rédige la note du matin au stylo. Elle biffe une phrase qui ne dit rien, puis une autre. Une réviseure de la conformité, à l’écran pour une fois, en biffe une troisième et explique pourquoi. Il reste quatre phrases. Elle nous les lit, avant l’ouverture des marchés."
+   ],
+   "plan": [
+    "Shot between six and nine in the morning, away from the trading desks, with every monitor on a neutral page. The script, the strike-outs and the spoken lines pass the same review as the note itself.",
+    "Tournage entre 6 h et 9 h, loin des pupitres de négociation, tous les écrans sur une page neutre. Le scénario, les ratures et les phrases dites passent le même examen que la note elle-même."
+   ],
+   "get": [
+    "A two-minute film for clients and advisors, a 30-second version, a printed copy of the finished note, and a French film with its own manager on camera.",
+    "Un film de deux minutes pour les clients et les conseillers, une version de 30 secondes, la note finale imprimée et un film français avec sa propre gestionnaire à l’écran."
+   ],
+   "act": [
+    "Prepare a hard message",
+    "Préparer un message difficile"
+   ]
+  },
+  {
+   "key": "architecture-design",
+   "service": "photo",
+   "n": [
+    "Architecture",
+    "Architecture"
+   ],
+   "buyer": [
+    "An architecture practice competing for its next public commission",
+    "Un bureau d’architectes qui vise son prochain mandat public"
+   ],
+   "question": [
+    "How do we prove that a design decision kept its promise once people moved in?",
+    "Comment prouver qu’un choix de conception a tenu parole une fois l’immeuble habité?"
+   ],
+   "film": [
+    "Years ago the architect drew where this building’s shadow would fall. On September 21 she stands in the park at the hour the neighbours worried about, drawing in hand. The shadow crosses the grass, reaches the bench and stops. She sits down in the sun.",
+    "Il y a des années, l’architecte a dessiné où tomberait l’ombre de cet immeuble. Le 21 septembre, elle est dans le parc à l’heure qui inquiétait les voisins, le dessin à la main. L’ombre traverse la pelouse, atteint le banc et s’arrête. Elle s’assoit au soleil."
+   ],
+   "plan": [
+    "The City’s shadow studies are drawn for March 21 and September 21, hour by hour from 9:18 a.m. to 6:18 p.m., so the date is not ours to choose. The days on either side are held for cloud, and a City park asks for three business days’ notice.",
+    "Les études d’ombre de la Ville portent sur le 21 mars et le 21 septembre, heure par heure, de 9 h 18 à 18 h 18 : la date ne se choisit pas. Les jours voisins restent réservés en cas de nuages, et un parc municipal exige trois jours ouvrables de préavis."
+   ],
+   "get": [
+    "A 90-second film, ten large-format photographs from the same tripod, and one printed panel for the interview room that sets the drawing beside the shadow.",
+    "Un film de 90 secondes, dix photographies grand format prises du même trépied et un panneau imprimé, pour la salle d’entrevue, qui place le dessin à côté de l’ombre."
+   ],
+   "act": [
+    "Choose a building and a date",
+    "Choisir un immeuble et une date"
+   ]
+  },
+  {
+   "key": "technology-enterprise-software",
+   "service": "video",
+   "n": [
+    "Technology",
+    "Technologie"
+   ],
+   "buyer": [
+    "The head of engineering at a growing software company",
+    "La direction de l’ingénierie d’une entreprise de logiciels en croissance"
+   ],
+   "question": [
+    "Why would a senior engineer leave a famous name to come and work with us?",
+    "Pourquoi une ingénieure d’expérience quitterait-elle un nom célèbre pour venir chez nous?"
+   ],
+   "film": [
+    "Two engineers retell the hunt for a bug that appeared only on the first of the month. They interrupt each other, redraw the whiteboard, admit the week they were wrong. The fix turns out to be one line. Nobody mentions perks, and you come away knowing how these people treat a colleague who is stuck.",
+    "Deux ingénieurs racontent la traque d’un bogue qui n’arrivait que le premier du mois. Ils se coupent la parole, redessinent le tableau, avouent la semaine où ils se trompaient. La solution tient en une ligne. Personne ne parle d’avantages sociaux, et on comprend comment ces gens traitent un collègue coincé."
+   ],
+   "plan": [
+    "The bug must be real, old and cleared to discuss. Customer names, live dashboards and unreleased work stay off every monitor, and the code we show is rewritten for the film. Both engineers are filmed together, once, without a script.",
+    "Le bogue doit être vrai, ancien et autorisé. Noms de clients, tableaux de bord en service et travaux non annoncés restent hors des écrans, et le code montré est réécrit pour le film. Les deux ingénieurs sont filmés ensemble, une seule fois, sans texte."
+   ],
+   "get": [
+    "A three-minute film for the careers page, a 40-second trailer for professional networks, and captions in both languages with the technical terms checked by your team.",
+    "Un film de trois minutes pour la page Carrières, une bande-annonce de 40 secondes pour les réseaux professionnels et des sous-titres dans les deux langues, termes techniques vérifiés par votre équipe."
+   ],
+   "act": [
+    "Tell us about the bug",
+    "Nous raconter le bogue"
+   ]
+  },
+  {
+   "key": "corporate-professional-services",
+   "service": "fullstack",
+   "n": [
+    "Enterprise",
+    "Grandes entreprises"
+   ],
+   "buyer": [
+    "The internal communications lead of an employer with sites in several provinces",
+    "La responsable des communications internes d’un employeur présent dans plusieurs provinces"
+   ],
+   "question": [
+    "How do we tell everyone at once, including the people who work nights?",
+    "Comment l’annoncer à tout le monde en même temps, y compris à ceux qui travaillent la nuit?"
+   ],
+   "film": [
+    "The chief executive gives the news in person at two in the morning, to the night shift, before anyone in the tower hears it. We film the questions rather than the speech. The bluntest one, from a loading bay, becomes the opening line of the film everybody else sees at nine.",
+    "La présidente annonce la nouvelle en personne, à deux heures du matin, au quart de nuit, avant que quiconque l’entende dans la tour. Nous filmons les questions plutôt que le discours. La plus directe, lancée depuis un quai, devient la première phrase du film que tous verront à neuf heures."
+   ],
+   "plan": [
+    "Legal confirms the hour when the news may leave the room. Union representatives are told first, nobody is obliged to appear, and the editor travels with the crew, because only seven hours separate the question from the film.",
+    "Le service juridique confirme l’heure où la nouvelle peut sortir. Le syndicat est prévenu d’abord, personne n’est obligé de paraître, et le montage se fait sur place : sept heures seulement séparent la question du film."
+   ],
+   "get": [
+    "A four-minute film in English and French, a transcript, and a private staff page that collects new questions by site and shows which ones have been answered.",
+    "Un film de quatre minutes en français et en anglais, sa transcription et une page privée où le personnel pose ses questions, par lieu de travail, et voit lesquelles ont reçu une réponse."
+   ],
+   "act": [
+    "Plan an all-staff announcement",
+    "Planifier une annonce au personnel"
+   ]
+  }
+ ],
+ "brief": {
+  "title": [
+   "One skater, three frames",
+   "Une patineuse, trois cadrages"
+  ],
+  "for": [
+   "A national brand and its agency, opening a winter campaign. The public meets it in three places on the same day: on a screen at home, on a phone, and on a board above the street.",
+   "Une marque nationale et son agence, pour une campagne d’hiver. Le public la croise à trois endroits le même jour : sur l’écran du salon, sur un téléphone et sur un panneau au-dessus de la rue."
+  ],
+  "idea": [
+   "A figure skater practises alone on a city rink at first light, in the coat she will wear to work an hour later. It is one performance, ninety seconds long, and it contains a fall. Television gets the whole rink and the fall. The phone gets the blade, the breath and the second try. The street gets a single held pose, readable in ten seconds of silence. Nobody is shown a cropped version of somebody else’s film.",
+   "Une patineuse s’entraîne seule sur une patinoire de la ville, aux premières lueurs, dans le manteau qu’elle portera au bureau une heure plus tard. Une seule prestation, quatre-vingt-dix secondes, et une chute. La télé reçoit toute la patinoire et la chute. Le téléphone reçoit la lame, le souffle et le deuxième essai. La rue reçoit une pose tenue, lisible en dix secondes de silence. Personne ne regarde le film d’un autre, recadré."
+  ],
+  "shots": [
+   [
+    "Broadcast. The whole rink, City Hall’s curved towers behind her, one long move alongside. The program runs from start to finish, fall included.",
+    "Télé. Toute la patinoire, les tours courbes de l’hôtel de ville derrière elle, un seul long mouvement parallèle. Le programme défile du début à la fin, chute comprise."
+   ],
+   [
+    "Phone. The same ninety seconds, skated again for a tall frame: the blade turning, breath in the cold, a hand pushing off the ice after the fall.",
+    "Téléphone. Les mêmes quatre-vingt-dix secondes, patinées de nouveau pour un cadre en hauteur : la lame qui pivote, le souffle dans le froid, la main qui repousse la glace après la chute."
+   ],
+   [
+    "Street board. She holds one landing, arms open, for a photograph against the dark side of the square. No motion, no sound, six words at most.",
+    "Panneau de rue. Elle tient une réception, bras ouverts, pour une photographie sur le côté sombre de la place. Aucun mouvement, aucun son, six mots au plus."
+   ],
+   [
+    "The last shot belongs to all three. She unlaces, buttons the coat and walks into the morning crowd with her skates over one shoulder.",
+    "Le dernier plan sert aux trois. Elle délace ses patins, boutonne son manteau et se fond dans la foule du matin, les patins sur l’épaule."
+   ]
+  ],
+  "access": [
+   [
+    "Rink: the City’s outdoor ice usually runs from late November into March. We would ask for a weekday in late January, when first light comes about ten past seven.",
+    "Patinoire : la glace extérieure de la Ville dure d’ordinaire de la fin novembre à mars. Nous demanderions un jour de semaine à la fin janvier, quand les premières lueurs arrivent vers 7 h 10."
+   ],
+   [
+    "Permit: the film office asks for two full business days, and an exemption for filming or parking between 11 p.m. and 7 a.m. Neighbours and businesses get 48 hours’ written notice.",
+    "Permis : le bureau du cinéma demande deux jours ouvrables complets, et une exemption pour filmer ou stationner entre 23 h et 7 h. Voisins et commerces reçoivent un avis écrit 48 heures d’avance."
+   ],
+   [
+    "Ice: a fresh surface between the wide and the tall performance, a warm room and a physiotherapist for the skater, and a second date, because heavy snow closes the rinks.",
+    "Glace : un surfaçage entre les deux prestations, un local chauffé et une physiothérapeute pour la patineuse, et une deuxième date, car une forte neige ferme les patinoires."
+   ],
+   [
+    "Board: under Toronto’s sign by-law, a static electronic message holds for at least ten seconds and changes without effects. It gets a photograph made for it, never a frozen frame.",
+    "Panneau : selon le règlement municipal sur les enseignes, un message électronique statique reste affiché au moins dix secondes et change sans effet. Il reçoit une photographie faite pour lui, jamais une image arrêtée."
+   ]
+  ],
+  "get": [
+   [
+    "One 60-second film and a 30-second commercial for broadcast",
+    "Un film de 60 secondes et un message de 30 secondes pour la télé"
+   ],
+   [
+    "A 30-second vertical film with its own performance",
+    "Un film vertical de 30 secondes, avec sa propre prestation"
+   ],
+   [
+    "Two six-second reminders: the blade, the coat",
+    "Deux rappels de six secondes : la lame, le manteau"
+   ],
+   [
+    "The board photograph, in each size the media plan lists",
+    "La photographie du panneau, dans chaque format du plan média"
+   ],
+   [
+    "Captioned and described versions",
+    "Des versions sous-titrées et avec vidéodescription"
+   ]
+  ],
+  "lang": [
+   "There is no dialogue, so nothing is dubbed. English and French each get a closing line of their own, by different writers, and the board line is read from across the street before anyone approves it.",
+   "Aucun dialogue, donc aucun doublage. Le français et l’anglais ont chacun leur phrase de fin, écrite par une personne différente, et celle du panneau se lit de l’autre côté de la rue avant d’être approuvée."
+  ],
+  "use": [
+   "Television and streaming, vertical placements on phones, digital boards downtown and in transit shelters, and the brand’s own site for the full ninety seconds.",
+   "Télé et diffusion en continu, placements verticaux sur téléphone, panneaux numériques au centre-ville et dans les abribus, et le site Web de la marque pour les quatre-vingt-dix secondes complètes."
+  ],
+  "support": [
+   "A review page lets agency, client and legal comment on all three versions side by side, to the frame, so a changed line changes everywhere or not at all. The board photograph also prints as a poster for stores.",
+   "Une page de révision permet à l’agence, au client et au service juridique de commenter les trois versions côte à côte, à l’image près : une phrase changée l’est partout, ou pas du tout. La photographie du panneau s’imprime aussi en affiche pour les magasins."
+  ],
+  "next": [
+   "Tell us what the brand would like to be caught doing in winter. We come back with three frames drawn on one page and the date we would ask the City for.",
+   "Dites-nous ce que la marque aimerait qu’on la surprenne à faire en hiver. Nous revenons avec trois cadrages dessinés sur une page et la date que nous demanderions à la Ville."
+  ]
+ }
+}
