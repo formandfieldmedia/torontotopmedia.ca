@@ -636,7 +636,7 @@ html.ttc-on .adx-s.lens{cursor:none}
 .xs-d li{box-shadow:inset 2px 0 0 transparent;transition:box-shadow .3s}.xs-d li:hover{box-shadow:inset 2px 0 0 #e10600}
 .xs-n{grid-column:1/-1;margin:18px 0 0;font-size:11px;color:#555;max-width:70ch}
 .xs .xs-l{grid-column:1/-1}
-/* typographic panel: a subject without its own photographs (Top Media standard 2027.2) */
+/* typographic panel: a subject without its own photographs */
 .tpx{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;width:100%;height:100%;aspect-ratio:3/2;padding:clamp(16px,2.4vw,36px);box-sizing:border-box;background:#0a0a0a repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),rgba(255,255,255,.05) calc(100%/12 - 1px) calc(100%/12));color:#fff;overflow:hidden;container-type:inline-size;min-width:0}
 .tpx i{display:block;width:34px;height:2px;background:#e10600}
 .tpx b{font-weight:600;font-size:clamp(18px,calc(118cqi / var(--n,10)),64px);line-height:.98;letter-spacing:-.02em;color:rgba(255,255,255,.92)}

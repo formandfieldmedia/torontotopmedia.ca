@@ -1,6 +1,6 @@
 {
   "name": "torontotopmedia.ca",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "private": true,
   "description": "Source and build for torontotopmedia.ca (Toronto Top Media), English and French",
   "type": "module",

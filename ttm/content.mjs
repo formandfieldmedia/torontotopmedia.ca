@@ -9,7 +9,7 @@ export const site = {
   area: 'Toronto and the Greater Toronto Area',
 };
 
-/* Photographs: monochrome, Unsplash licence. The source register stays private. */
+/* Photographs, in black and white. */
 export const photos = {
   hero: { file: 'TTM-0003-flag.jpg', spot: true, alt: 'CN Tower framed between office towers in Toronto’s Financial District, in black and white, with the Canadian flag in red and white' },
   grid: { file: 'TTM-0001-m0CDmLSwJsY.jpg', alt: 'Glass office towers seen from street level in downtown Toronto' },

@@ -37,7 +37,7 @@ sm=open(D+'/sitemap.xml').read(); locs=re.findall(r'<loc>https://torontotopmedia
 for u in locs:
   if u not in pages or 'noindex' in pages[u]: F.append(f'sitemap bad: {u}')
 # Deployed-files standard: no internal identifiers, other brands or development files anywhere in the deployed folder
-# (scripts, styles, data and text files included), and nothing that belongs only in the private repository.
+# (scripts, styles, data and text files included).
 intern=re.compile(r'''(['"])(?!ttm)[a-z]tm[-:]|(?<!toronto)(?<!toronto )(?<![a-z])(?!toronto)[a-z]{4,} ?top ?media(?![a-z])|/home/''',re.I)
 for r,_,fs in os.walk(D):
   for f in fs:

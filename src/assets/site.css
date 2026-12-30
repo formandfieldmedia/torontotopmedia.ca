@@ -1,4 +1,4 @@
-/* Canada Top Media — editorial system.
+/* Editorial system.
    Black, white and pure red. Monumental type, Swiss grid, no gradients. */
 @font-face{font-family:Inter;src:url(__FONT__) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(__MONO__) format("woff2");font-weight:400 600;font-display:swap}
@@ -635,7 +635,7 @@ html:not(.js) .cb-ln{stroke-dashoffset:0}html:not(.js) .cb-pt{opacity:1}
 @media (max-width:560px){.sc{grid-template-columns:1fr}.sc li{border-right:0;padding:24px 0;grid-template-rows:auto auto auto auto auto}.sc li+li{border-top:1px solid var(--line)}.sc-m{width:calc(var(--s) * .6);height:calc(var(--s) * .6)}}
 @media (prefers-reduced-motion:reduce){.sc-m{transform:none}}
 .hh .vf-c.bl{display:none}
-/* Winnipeg: neutral at rest, red on hover */
+
 .wm-hq,.wmini .wm-hq,.cb-pt.hq{fill:#fff;animation:none!important;stroke:transparent;stroke-width:18;pointer-events:all;transition:fill .3s}
 .wm-hq:hover,.wmini .wm-hq:hover,.cb-pt.hq:hover{fill:var(--red)}
 .ck2-hq time,.ck2-hq .mono,.cdn .ck2-hq time{color:inherit!important;transition:color .3s}
@@ -674,7 +674,7 @@ html:not(.js) .cb-ln{stroke-dashoffset:0}html:not(.js) .cb-pt{opacity:1}
   @keyframes vtIn{from{opacity:0;transform:translateY(18px)}}
 }
 .hd{view-transition-name:hd}
-/* Winnipeg, refined: a red rule draws under the city on hover; map dots grow and ring */
+
 .ck2-hq{position:relative}.ck2-hq::after{content:"";position:absolute;left:0;right:12px;bottom:-1px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--e)}
 .ck2-hq:hover::after{transform:scaleX(1)}
 .wm-hq,.cb-pt.hq{transform-box:fill-box;transform-origin:center;transition:fill .3s,transform .5s var(--e)}

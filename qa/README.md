@@ -1,6 +1,6 @@
 # Release test scripts
 
-These are the browser tests used for the 22 December 2026 release. You don't need them to build or deploy the site.
+Browser tests for the finished site. You don't need them to build it.
 
 Setup (needs Google Chrome or Chromium installed):
 
@@ -17,9 +17,11 @@ mkdir -p qa/out
 | `layout.mjs` | Every page at 390, 768 and 1440 px: script errors, failed files, sideways scroll, clipped or overlapping text, layout shift | `PORT=8240 PAGES=qa/pages-all.json OUT=qa/out/layout.json node qa/layout.mjs` |
 | `templates.mjs` | Accessibility (axe, WCAG 2.2 AA), keyboard and focus, skip link, reduced motion, layout shift, forms, search, language switch | `PORT=8240 PAGES=qa/pages-templates.json OUT=qa/out/templates.json node qa/templates.mjs` |
 | `headings.mjs` | Every heading stays inside its box and the viewport at each width | `BASE=http://localhost:8240 node qa/headings.mjs qa/pages-key.json '[390,1024,1440]' qa/out/headings.json` |
-| `enquiry-email.mjs` | Direct-email enquiries: fill, review, then open an email to the sales mailbox, with no form post | `node qa/enquiry-email.mjs http://localhost:8240 qa/enquiry-cases.json qa/out/enquiry.json` |
-| `enquiry-new-pages.mjs` | The new pages' enquiry buttons preselect the right enquiry type | `node qa/enquiry-new-pages.mjs http://localhost:8240` |
+| `widths.mjs` | Key pages at six widths: script errors, missing files, sideways scroll, words cut by a narrow column, one H1, pictures, and accessibility (WCAG 2.2 A and AA) | `node qa/widths.mjs http://localhost:8240 qa/pages-film.json` |
+| `enquiry-services.mjs` | The enquiry on the contact page, the production brief and the five service pages: fields per service, what is carried in, the finished message, both languages | `node qa/enquiry-services.mjs http://localhost:8240` |
+| `enquiry-email.mjs` | The detailed forms: fill, review, then open an email to the sales address, with no form post | `node qa/enquiry-email.mjs http://localhost:8240 qa/enquiry-cases.json qa/out/enquiry.json` |
+| `enquiry-new-pages.mjs` | Specialist and industry pages open the right detailed form with the right type | `node qa/enquiry-new-pages.mjs http://localhost:8240` |
 | `french-scan.mjs` | Lists every French terminology match with its context | `node qa/french-scan.mjs docs ../ttm/commercial-priority.mjs` |
 | `image-compare.mjs` | 100% crops of two encodings of one photograph, for a visual comparison | `node qa/image-compare.mjs <a> <b> <out.png>` (run from the repository root, needs the root `npm ci`) |
 
-Page lists: `pages-all.json` (every page), `pages-templates.json` (one page per template), `pages-key.json` (key pages).
+Page lists: `pages-all.json` (every page), `pages-templates.json` (one page per template), `pages-key.json` (key pages), `pages-film.json` (home, services, core pages, brief, contact and one industry, both languages).

@@ -58,7 +58,7 @@ for (const x of EN.industries) if (XIE[x.slug]) { Object.assign(x, XIE[x.slug].e
 // Industries ordered by commercial priority.
 // Each industry belongs to one of the framework's 23 categories; the list is sorted by that hierarchy (fashion last), and the
 // build fails if it drifts. Within a category, pages follow IN_ORDER. One number everywhere: the category rank, with .1, .2 …
-// where a category has several pages (standard 2027.2).
+// where a category has several pages .
 const IND_KEY = { 'advertising-agencies-brands': 'advertising', 'national-international-campaigns': 'campaigns', 'engineering-consultancies': 'engineering', 'construction-general-contracting': 'construction', 'infrastructure-transportation': 'construction', 'corporate-professional-services': 'corporate', 'banking-financial-services': 'financial', 'insurance-institutional-finance': 'financial', 'investment-management-reits': 'financial', 'industrial-manufacturing': 'industrial', 'forestry-wood-products': 'industrial', 'military-defence-aerospace': 'defence', 'mining-natural-resources': 'energy', 'energy-utilities': 'energy', 'technology-enterprise-software': 'technology', 'architecture-design': 'architecture', 'real-estate-development': 'architecture', 'commercial-real-estate': 'architecture', 'education-institutions': 'government', healthcare: 'healthcare', pharmaceuticals: 'healthcare', 'food-beverage': 'agriculture', 'professional-sports': 'sports', retail: 'consumer', 'consumer-electronics': 'consumer', hospitality: 'consumer', automotive: 'automotive', 'luxury-goods': 'luxury', fashion: 'fashion' };
 const IN_ORDER = Object.keys(IND_KEY), INUM = {};
 { if (IN_ORDER.length !== EN.industries.length || EN.industries.some((x) => !IND_KEY[x.slug])) throw new Error('industry without a hierarchy category: ' + EN.industries.filter((x) => !IND_KEY[x.slug]).map((x) => x.slug));
@@ -66,7 +66,7 @@ const IN_ORDER = Object.keys(IND_KEY), INUM = {};
   CPF.assertOrder(EN.industries.map((x) => IND_KEY[x.slug]), 'industry list'); CPF.assertSectors(EN.industries.map((x) => [x.slug, IND_KEY[x.slug]]), 'industry list');
   const c = {}, k = {}; for (const x of EN.industries) c[IND_KEY[x.slug]] = (c[IND_KEY[x.slug]] || 0) + 1;
   for (const x of EN.industries) { const key = IND_KEY[x.slug]; k[key] = (k[key] || 0) + 1; INUM[x.slug] = CPF.industryNumber(key, k[key], c[key]); x.num = INUM[x.slug]; x.rank = CPF.RANK[key]; } }
-// Enquiry pathways and project types (standard 2027.2): one canonical list, each type once across the whole form. Services
+// Enquiry pathways and project types : one canonical list, each type once across the whole form. Services
 // and programs preselect one of these types; nothing is appended, and the build fails on a missing or repeated type.
 { EN.pathways.splice(EN.pathways.findIndex((p) => p.slug === 'production'), 0, { slug: 'industrial', value: 'industrial', name: 'Industrial, defence and resources', short: 'Manufacturing, defence and aerospace, mining, forestry and energy',
     lede: 'Industrial cinematography and photography for manufacturers, defence and aerospace companies, mining, forestry and energy companies, with site access, security, orientations and safety procedures handled in pre-production.', types: [] });
@@ -95,8 +95,8 @@ const site = EN.site;
 const IND_PATH = { 'advertising-agencies-brands': 'advertising', 'national-international-campaigns': 'advertising', 'engineering-consultancies': 'engineering', 'industrial-manufacturing': 'industrial', 'forestry-wood-products': 'industrial', 'military-defence-aerospace': 'industrial', 'mining-natural-resources': 'industrial', 'architecture-design': 'production', 'infrastructure-transportation': 'engineering', 'energy-utilities': 'industrial', 'construction-general-contracting': 'documentation', 'real-estate-development': 'documentation', automotive: 'advertising', retail: 'advertising', 'food-beverage': 'advertising', 'consumer-electronics': 'advertising', 'luxury-goods': 'advertising', fashion: 'advertising', hospitality: 'advertising' };
 const FORM_EP = (() => { const v = (process.env.TTM_FORM_ENDPOINT || '').trim(); if (!v) return ''; const u = new URL(v); if (u.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(u.hostname)) throw new Error('TTM_FORM_ENDPOINT must use https'); return u.href; })();
 const OUT = process.env.TTM_OUT || 'dist-ttm';
-// Copyright year: the build year, raised automatically in the browser when a new year starts (never lowered). Network standard, 21 Dec 2026.
-const YEAR = Math.max(2027, new Date().getFullYear()); // launch year 2027 (owner's standard), then the current year
+// Copyright year: the build year, raised automatically in the browser when a new year starts (never lowered).
+const YEAR = Math.max(2027, new Date().getFullYear()); // 2027 at the earliest, then the current year
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT + '/assets', { recursive: true });
 const hash = (b) => crypto.createHash('md5').update(b).digest('hex').slice(0, 8);
@@ -135,7 +135,7 @@ write('site.webmanifest', JSON.stringify({ name: site.name, short_name: site.sho
 const SRC = 'media/toronto-phase1', CACHE = '.cache/ttm-img';
 fs.mkdirSync(CACHE, { recursive: true }); fs.mkdirSync(`${OUT}/media/toronto`, { recursive: true });
 const IMG = {}, WIDTHS = [480, 960, 1600, 2400], OVERB = [];
-// Byte budget (Top Media standard 2027.2, CPF.IMAGE_BUDGET): a file over its role's ceiling is re-encoded a few quality
+// Byte budget (CPF.IMAGE_BUDGET): a file over its role's ceiling is re-encoded a few quality
 // steps lower, never below AVIF 36 / WebP 52, so detailed photographs stay within budget without visible softening.
 async function capped(c, buf, w, ext, spot = false) {
   const cap = w <= 640 ? CPF.IMAGE_BUDGET.mobile[1] : w <= 1280 ? CPF.IMAGE_BUDGET.standard[1] : CPF.IMAGE_BUDGET.hero[1]; let out = c;

@@ -1,4 +1,4 @@
-// Toronto Top Media, Top Media standard 2027.2 (22 December 2026): Video Production, Aerospace and Defence
+// Toronto Top Media: Video Production, Aerospace and Defence
 // Communications, and industry pages for advertising agencies, national campaigns, standalone engineering, military,
 // defence and aerospace, mining and natural resources, and forestry and wood products. English and French.
 
