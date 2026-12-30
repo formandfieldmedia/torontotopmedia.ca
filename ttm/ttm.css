@@ -729,8 +729,12 @@ main:has(>.x-root:last-child)+.ft{margin-top:0;border-top:1px solid #2a2a2a}
 @media (max-width:899px){.fmx-s{height:min(62vh,104vw)}.fmx-f{height:auto;width:min(100%,calc((min(62vh,104vw) - 24px)*var(--ar)))}.fmx-c button .mono{text-align:left}}
 .dv-go .bt-o{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 @media (max-width:899px){.dv-br .dv-m{height:40svh;min-height:0;aspect-ratio:auto}.dv-br .dv-t{padding-top:40px}}
+
+.x-root .x-sheet{display:none;margin-top:1.4em}
 @media print{
-.dv-go,.spc,.chp,.ttc,.bc,.x-enq,.x-root:has(.x-fb),.toc{display:none!important}
+.skip,.dv-go,.spc,.chp,.ttc,.bc,.x-enq,.x-bp-k,.x-root:has(.x-fb),.toc{display:none!important}
+.x-root .x-sheet{display:block}
+.x-root .x-shots{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4mm!important}
 .dv-br{display:block;min-height:0!important;background:none!important;color:#000!important}
 .dv-br *{color:#000!important;opacity:1!important}
 .dv-br .dv-m{height:80mm!important}
