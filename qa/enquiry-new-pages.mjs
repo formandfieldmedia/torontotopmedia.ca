@@ -1,7 +1,7 @@
 // New pages' enquiry path in direct-email mode: page CTA → pathway form → preselected type → review → mailto to the sales mailbox.
 import puppeteer from 'puppeteer-core'; import fs from 'fs';
 const BASE = process.argv[2];
-const cases = [['/services/video-production/', 'Video production'], ['/fr/services/production-video/', 'Production vidéo'], ['/services/aerospace-defence-communications/', 'Defence or aerospace media'], ['/industries/military-defence-aerospace/', null], ['/fr/industries/mines-ressources-naturelles/', null], ['/industries/forestry-wood-products/', null]];
+const cases = [['/services/product-launches/', 'Product launch'], ['/fr/services/lancements-produits-technologie/', 'Lancement de produit'], ['/services/aerospace-defence-communications/', 'Defence or aerospace media'], ['/industries/military-defence-aerospace/', null], ['/fr/industries/mines-ressources-naturelles/', null], ['/industries/forestry-wood-products/', null]];
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--no-proxy-server'] });
 const out = [];
 for (const [start, want] of cases) {
