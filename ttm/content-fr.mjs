@@ -180,7 +180,7 @@ export const services = {
     forWho: ['Organisations qui renouvellent leur identité', 'Équipes marketing et communications', 'Équipes relations avec les investisseurs', 'Promoteurs qui lancent un projet'],
     requirements: ['Normes d’accessibilité', 'Systèmes de marque existants', 'Production imprimée et numérique', 'Cycles de révision des parties prenantes'],
     deliverables: ['Systèmes d’identité et normes graphiques', 'Rapports et publications', 'Sites Web et plateformes numériques', 'Fichiers d’impression et tirages gérés'],
-    faq: [['Pouvez-vous concevoir dans le cadre de notre marque existante?', 'Oui. La plupart de nos réalisations sont produites dans des systèmes de marque établis.'], ['Concevez-vous et entretenez-vous des sites Web?', 'Oui. Les sites sont conçus pour la rapidité et l’accessibilité, et structurés pour que votre équipe puisse les tenir à jour.']] },
+    faq: [['Pouvez-vous concevoir dans le cadre de notre marque existante?', 'Oui. Nous partons de vos normes et de vos gabarits, et ne les prolongeons que là où le projet le demande.'], ['Concevez-vous et entretenez-vous des sites Web?', 'Oui. Les sites sont conçus pour la rapidité et l’accessibilité, et structurés pour que votre équipe puisse les tenir à jour.']] },
 };
 
 export const industries = {

@@ -295,7 +295,7 @@
     if (MW.measure > 0.02) { const dims = [[[X0, 0, Z1 + 1.2], [X1, 0, Z1 + 1.2], '24.00 m'], [[X1 + 1.2, 0, Z0], [X1 + 1.2, 0, Z1], '14.00 m'], [[X0 - 0.8, 0, Z0], [X0 - 0.8, HT, Z0], '8.00 m'], [[-4, 0, -0.6], [-4, 3.5, -0.6], '3.50 m'], [[8.3, 0, -3], [8.3, 5.2, -3], '5.20 m']];
       ctx.strokeStyle = `rgba(255,0,0,${MW.measure})`; ctx.fillStyle = `rgba(255,0,0,${MW.measure})`; ctx.font = `${11 * sc}px "IBM Plex Mono", monospace`;
       for (const [a, b, lab] of dims) { const p = proj(eye, rr, uu, ff, f, ...a), q = proj(eye, rr, uu, ff, f, ...b); if (!p || !q) continue; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * 5 * sc, ny = dx / L * 5 * sc; for (const e of [p, q]) { ctx.moveTo(e[0] - nx, e[1] - ny); ctx.lineTo(e[0] + nx, e[1] + ny); } ctx.stroke(); ctx.fillText(lab, (p[0] + q[0]) / 2 + 6 * sc, (p[1] + q[1]) / 2 - 6 * sc); } }
-    if (!announced && T > SCAN_END && sts) { announced = true; sts.textContent = (fr ? `${N.toLocaleString('fr-CA')} points · 4 stations · ` : `${N.toLocaleString('en-CA')} points · 4 stations · `); }
+    if (!announced && T > SCAN_END && sts) { announced = true; sts.textContent = (fr ? `${N.toLocaleString('fr-CA')} points · 4 stations` : `${N.toLocaleString('en-CA')} points · 4 stations`); }
   };
   const loop = (now) => {
     if (!run) return;

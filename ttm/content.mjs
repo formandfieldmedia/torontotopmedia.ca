@@ -330,7 +330,7 @@ export const services = [
     requirements: ['Accessibility standards', 'Existing brand systems', 'Print and digital production', 'Stakeholder review rounds'],
     deliverables: ['Identity systems and guidelines', 'Reports and publications', 'Websites and digital platforms', 'Print files and managed print runs'],
     faq: [
-      ['Can you design within our existing brand?', 'Yes. Most work is produced inside established brand systems.'],
+      ['Can you design within our existing brand?', 'Yes. We start from your guidelines and templates and extend them only where the project asks for it.'],
       ['Do you build and maintain websites?', 'Yes. Sites are built for speed and accessibility, and structured so your team can maintain them.'],
     ],
     related: ['investor-communications', 'commercial-cinematography', 'corporate-photography'],

@@ -4,8 +4,8 @@ for r,_,fs in os.walk(D):
   for f in fs:
     if f.endswith('.html'): p=os.path.join(r,f); pages['/'+os.path.relpath(p,D).replace('index.html','')]=open(p,encoding='utf8').read()
 files=set('/'+os.path.relpath(os.path.join(r,f),D) for r,_,fs in os.walk(D) for f in fs)
-disc=re.compile(r'(illustrative photograph\w*|photographie illustrative|not client work|pas de mandats? clients?|not taken at this location|non prise à cet endroit|not a client scan|pas un relevé client|library photograph\w*)',re.I)  # universal brand standard, 21 Dec 2026
-ban=re.compile(r'\b(small|smaller|smallest|petite?s?|Canada Top Media|Winnipeg|canadatopmedia|winnipegtopmedia|1,000\+|lorem|drone|aerial|headquartered|based in)\b',re.I)
+disc=re.compile(r'(illustrative photograph\w*|photographie illustrative|not client work|pas de mandats? clients?|not taken at this location|non prise à cet endroit|not a client scan|pas un relevé client|library photograph\w*|concept (visuali[sz]ation|imagery|image)|visualisation conceptuelle|imagerie conceptuelle|(visual|image) reference|référence visuelle|stock (photo|image|footage)\w*|for illustration|à titre d’illustration|photo credit|crédit photo)',re.I)
+ban=re.compile(r'\b(small|smaller|smallest|petite?s?|(?!Toronto\b)[A-ZÉ][\w.’-]+ Top Media|1,000\+|lorem|drone|aerial|LiDAR|headquartered|based in)\b',re.I)
 for u,h in pages.items():
   t=re.search(r'<title>(.*?)</title>',h).group(1); d=re.search(r'name="description" content="([^"]*)"',h).group(1)
   idx='noindex' not in h
@@ -19,7 +19,7 @@ for u,h in pages.items():
     except Exception as e: F.append(f'{u}: bad JSON-LD {e}')
   txt=re.sub(r'<[^>]+>',' ',re.sub(r'<script.*?</script>|<style.*?</style>','',h,flags=re.S))
   for m in ban.finditer(txt): F.append(f'{u}: banned "{m.group(0)}"')
-  for m in disc.finditer(txt): F.append(f'{u}: disclaimer "{m.group(0)}" (use Visual reference / Concept imagery)')
+  for m in disc.finditer(txt): F.append(f'{u}: disclaimer "{m.group(0)}" (no image labels)')
   for a in re.findall(r'(?:href|src)="(/[^"#?]*)',h):
     if a.endswith('/') and a not in pages: F.append(f'{u}: broken link {a}')
     elif not a.endswith('/') and a not in files: F.append(f'{u}: missing file {a}')
@@ -38,7 +38,7 @@ for u in locs:
   if u not in pages or 'noindex' in pages[u]: F.append(f'sitemap bad: {u}')
 # Deployed-files standard: no internal identifiers, other brands or development files anywhere in the deployed folder
 # (scripts, styles, data and text files included), and nothing that belongs only in the private repository.
-intern=re.compile(r'''(['"])(ctm|wtm|vtm)[-:]|canada ?top ?media|canadatopmedia|winnipeg|vancouver ?top ?media|vancouvertopmedia|formandfield''',re.I)
+intern=re.compile(r'''(['"])(?!ttm)[a-z]tm[-:]|(?<!toronto)(?<!toronto )(?<![a-z])(?!toronto)[a-z]{4,} ?top ?media(?![a-z])|/home/''',re.I)
 for r,_,fs in os.walk(D):
   for f in fs:
     p=os.path.join(r,f); rel='/'+os.path.relpath(p,D)

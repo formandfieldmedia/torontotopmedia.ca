@@ -1,13 +1,18 @@
 # Toronto Top Media
 
-> Multidisciplinary commercial media production company in Toronto and the Greater Toronto Area: advertising and commercial production (television, national, digital, out-of-home, financial, pharmaceutical, automotive and product campaigns), engineering media (project films, technical photography, proposal media), construction and infrastructure media, corporate and financial communications, sport, technology, industrial media, 3D capture, cinematography, photography and brand design, coordinated in one engagement. Media production only; engineering services remain with licensed professionals. English and French. Contact: sales@torontotopmedia.ca.
+> Commercial video production company in Toronto and the Greater Toronto Area. Five core services, in this order: video production (commercials, brand films, recruitment, industrial and construction films), web development, full-stack development, photography and printing services. Specialist services cover advertising campaigns, engineering, construction, corporate and financial communications, sport, technology, industrial media, 3D capture and brand design, coordinated in one engagement. Media production only; engineering services remain with licensed professionals. English and French. Contact: sales@torontotopmedia.ca.
 
-## Services
+## Core services
 - [Video Production Company in Toronto](https://torontotopmedia.ca/services/video-production/): Commercials, brand films, corporate and industrial video, produced in Toronto for organizations that need video to sell, explain, recruit or report, with one producer from the brief to the final file.
 - [Web Development and Campaign Websites in Toronto](https://torontotopmedia.ca/services/web-development/): Bilingual websites, campaign pages and launch sites for Toronto companies, built to open quickly on a phone and to turn a viewer into an enquiry.
 - [Full-Stack Web Development in Toronto](https://torontotopmedia.ca/services/full-stack-development/): Client portals, review rooms, asset libraries, booking and quoting tools, each built for one job that still runs on email, spreadsheets and somebody’s memory.
 - [Commercial and Advertising Photography in Toronto](https://torontotopmedia.ca/services/commercial-photography/): Advertising, product, campaign and lifestyle photography, lit and retouched to the standard of the media it will run in, from e-commerce tiles to large-format boards.
 - [Commercial Printing Services in Toronto](https://torontotopmedia.ca/services/printing-services/): Brochures, catalogues, sales sheets, direct mail, signs, posters and trade-show displays, planned back from the day somebody has to hold them.
+
+## Production brief
+- [One skater, three frames](https://torontotopmedia.ca/production-brief/): A national brand and its agency, opening a winter campaign. The public meets it in three places on the same day: on a screen at home, on a phone, and on a board above the street.
+
+## Specialist services
 - [Commercial & Advertising Production in Toronto](https://torontotopmedia.ca/services/advertising-commercials/): Television and digital commercials, advertising photography and integrated campaign production for brands, agencies and organizations, from concept to every final format.
 - [Television Commercial Production in Toronto](https://torontotopmedia.ca/services/television-commercials/): Broadcast and streaming commercials for brands and agencies, from the approved script to masters that pass the broadcaster’s technical review the first time.
 - [National Advertising Campaign Production in Canada](https://torontotopmedia.ca/services/national-advertising-campaigns/): Integrated production for national campaigns: film, photography and every format planned once, shot across cities when the creative needs it and delivered in English and French.
