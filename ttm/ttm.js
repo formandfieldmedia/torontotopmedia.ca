@@ -399,6 +399,8 @@
     if (!t.classList.contains('on')) continue;
     if (t.closest('.mn-p') && !menuOpen()) continue;
     step(t); } }).observe(d.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  // with reduced motion the industry photographs stand one below the other, so all of them are needed
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.querySelectorAll('.vs-s figure').forEach(hyd);
   // after the page has loaded, the slide after each current one is fetched in the background
   addEventListener('load', () => setTimeout(() => d.querySelectorAll('.adx-s figure.on, .vs-s figure.on, .tx-s figure.on, .tx-l li.on').forEach(step), 1200));
 })();
@@ -412,3 +414,6 @@
   put('place', q.getAll('loc').join(', ').slice(0, 120));
   const ab = (q.get('about') || '').slice(0, 160); if (ab) put('message', (d.documentElement.lang.startsWith('fr') ? 'Objet : ' : 'Regarding: ') + ab + '\n\n');
 })();
+
+// The production brief can be printed for a meeting.
+document.querySelectorAll('[data-print]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => print()); });
