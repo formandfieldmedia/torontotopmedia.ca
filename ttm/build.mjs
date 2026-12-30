@@ -260,12 +260,14 @@ function pic(slot, lang, { sizes = '100vw', eager = false, alt, defer = false } 
   return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(data:image/webp;base64,${m.lq})"></picture>`;
 }
 
-const ximg = (id, sizes = '100vw', pos = '50% 50%') => { const m = IMG[id]; return `<img src="/media/${m.base}-${m.ws.at(-2) || m.ws.at(-1)}.webp" srcset="${m.ws.map((w) => `/media/${m.base}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`; };
+const ximg = (id, sizes = '100vw', pos = '50% 50%') => { const m = IMG[id]; return `<img src="/media/${m.base}-${m.ws.at(-2) || m.ws.at(-1)}.webp" srcset="${m.ws.map((w) => `/media/${m.base}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${Math.min(m.w, 2400)}" height="${Math.round(m.h * Math.min(m.w, 2400) / m.w)}" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`; };
 const BRIEF = K.brief('toronto'); // the films for local industries and the worked production brief
 const askFor = (lang) => (service, industry) => `${R.contact[lang]}?service=${service}${industry ? '&amp;industry=' + industry : ''}#f`;
 const CORE_IMG = { video: 'v280', web: 'wb3a997', fullstack: 'ce7c08f', photo: 'v015', print: 'w496c3d' };
 const corePic = (id, sizes) => ximg(CORE_IMG[id], sizes);
 
+// the shared sections stand below the first screen of the home page, so their styles may arrive after it; elsewhere they load first
+const laterCss = (href, home) => (home ? `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>` : `<link rel="stylesheet" href="${href}">`);
 function page({ lang, path: p, title, description, crumbs = [], body, jsonld = [], index = true, type = 'WebPage', cls = '', cat, home = false, sp = true, topic = '' }) {
   const fr = lang === 'fr', T = UI[lang], L = P[lang];
   const U = (k) => R[k][lang];
@@ -299,8 +301,8 @@ ${robots}${hrefl}
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(fullTitle)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${og}">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/${fontName}" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/${cssName}">${body.includes('class="x-root"') ? `<link rel="stylesheet" href="/assets/${xcssName}">` : ''}
+<link rel="preload" href="/assets/${fontName}" as="font" type="font/woff2" crossorigin>${home ? ((m) => (m ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${m[1]}" imagesizes="${m[2]}" fetchpriority="high">` : ''))(body.match(/<source type="image\/avif" srcset="([^"]*)" sizes="([^"]*)"/)) : ''}
+<link rel="stylesheet" href="/assets/${cssName}">${body.includes('class="x-root"') ? laterCss(`/assets/${xcssName}`, home) : ''}
 ${[home ? ORG : null, home ? WEBSITE : null, webpage, ...jsonld].filter(Boolean).map(ld).join('\n')}
 <script src="/assets/${jsName}" defer></script>${body.includes('class="x-root"') ? `<script src="/assets/${xjsName}" defer></script>` : ''}<script src="/assets/${tjsName}" defer></script>
 </head>
