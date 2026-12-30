@@ -107,6 +107,8 @@ const pad = (n) => String(n).padStart(2, '0');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 
 /* ── assets ───────────────────────────────────────────────── */
+// scripts, styles and typefaces of the version online today stay in place, so a page still held by a browser keeps working on release day
+if (fs.existsSync('ttm/previous-assets')) for (const f of fs.readdirSync('ttm/previous-assets')) fs.copyFileSync('ttm/previous-assets/' + f, `${OUT}/assets/${f}`);
 const fontName = `inter.${hash(fs.readFileSync('src/inter-subset.woff2'))}.woff2`;
 fs.copyFileSync('src/inter-subset.woff2', `${OUT}/assets/${fontName}`);
 const monoName = `plexmono.${hash(fs.readFileSync('src/plexmono-500.woff2'))}.woff2`;
