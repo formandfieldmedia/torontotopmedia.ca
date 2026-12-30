@@ -1,6 +1,7 @@
 // Toronto Top Media static site generator, English and French.
 //   node ttm/build.mjs  → dist-ttm/  (production: canonical URLs on torontotopmedia.ca)
 // Reuses the shared Top Media design system: src/assets/site.css, site.js, cloud.js, fonts.
+import { lean } from './lean.mjs';
 import fs from 'node:fs';
 import { calendar, META as LIGHT, questions as lightQ } from './light/page.mjs';
 import path from 'node:path';
@@ -146,14 +147,14 @@ async function capped(c, buf, w, ext, spot = false) {
 }
 for (const [slot, ph] of Object.entries(EN.photos)) {
   const buf = fs.readFileSync(`${SRC}/${ph.file}`); const h = hash(buf);
-  const meta = await sharp(buf).metadata(); const ws = WIDTHS.filter((w) => w <= meta.width);
+  const meta = await sharp(buf).metadata(); const ws = (slot === 'hero' ? [480, 768, 960, 1600, 2400] : WIDTHS).filter((w) => w <= meta.width); // 768: the size most phones pick for the opening photograph
   for (const w of ws) for (const ext of ['avif', 'webp']) {
     const c = `${CACHE}/${h}-${w}${ext === 'webp' ? '-q70e6' : ''}.${ext}`;
     if (!fs.existsSync(c)) { const s = (ph.spot ? sharp(buf) : sharp(buf).grayscale()).resize(w); await (ext === 'avif' ? s.avif({ quality: 50 }) : s.webp({ quality: 70, effort: 6 })).toFile(c); }
     fs.copyFileSync(await capped(c, buf, w, ext, ph.spot), `${OUT}/media/toronto/${slot}-${w}.${ext}`);
   }
-  const lq = (await (ph.spot ? sharp(buf) : sharp(buf).grayscale()).resize(24).webp({ quality: 40 }).toBuffer()).toString('base64');
-  IMG[slot] = { base: `toronto/${slot}`, ws, w: meta.width, h: meta.height, lq, alt: { en: ph.alt, fr: FRC.photos[slot] } };
+  const lq = (await (ph.spot ? sharp(buf) : sharp(buf).grayscale()).resize(24).webp({ quality: 40 }).toBuffer()).toString('base64'); const tone = (await (ph.spot ? sharp(buf) : sharp(buf).grayscale()).flatten().resize(1, 1, { fit: 'fill' }).greyscale().raw().toBuffer())[0].toString(16).padStart(2, '0').repeat(3);
+  IMG[slot] = { base: `toronto/${slot}`, ws, w: meta.width, h: meta.height, lq, tone, alt: { en: ph.alt, fr: FRC.photos[slot] } };
 }
 
 /* ── photographic library: 88 curated monochrome Toronto photographs ── */
@@ -169,8 +170,8 @@ const LIB = JSON.parse(fs.readFileSync('library.json', 'utf8'));
       if (!fs.existsSync(c)) { const s = sharp(buf).grayscale().resize(w); await (ext === 'avif' ? s.avif({ quality: 48, effort: 2 }) : s.webp({ quality: 70, effort: 6 })).toFile(c); }
       fs.copyFileSync(await capped(c, buf, w, ext), `${OUT}/media/toronto/${ph.id}-${w}.${ext}`);
     }
-    const lq = (await sharp(buf).grayscale().resize(24).webp({ quality: 40 }).toBuffer()).toString('base64');
-    IMG[ph.id] = { base: `toronto/${ph.id}`, ws, w: ph.w, h: ph.h, lq, o: ph.o, c: ph.c, alt: { en: ph.alt, fr: FRALT(ph.alt, ph.c) } };
+    const lq = (await sharp(buf).grayscale().resize(24).webp({ quality: 40 }).toBuffer()).toString('base64'); const tone = (await sharp(buf).grayscale().flatten().resize(1, 1, { fit: 'fill' }).greyscale().raw().toBuffer())[0].toString(16).padStart(2, '0').repeat(3);
+    IMG[ph.id] = { base: `toronto/${ph.id}`, ws, w: ph.w, h: ph.h, lq, tone, o: ph.o, c: ph.c, alt: { en: ph.alt, fr: FRALT(ph.alt, ph.c) } };
   })());
   for (let i = 0; i < jobs.length; i += 6) await Promise.all(jobs.slice(i, i + 6));
 }
@@ -257,7 +258,7 @@ function pic(slot, lang, { sizes = '100vw', eager = false, alt, defer = false } 
   const m = IMG[slot]; const set = (ext) => m.ws.map((w) => `/media/${m.base}-${w}.${ext} ${w}w`).join(', ');
   const big = m.ws.at(-2) || m.ws.at(-1);
   const d = defer ? 'data-' : ''; // deferred: a carousel slide, hover preview or menu photograph, loaded when it is about to show
-  return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(data:image/webp;base64,${m.lq})"></picture>`;
+  return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="${eager ? `background-image:url(data:image/webp;base64,${m.lq})` : `background:#${m.tone}`}"></picture>`;
 }
 
 const ximg = (id, sizes = '100vw', pos = '50% 50%') => { const m = IMG[id]; return `<img src="/media/${m.base}-${m.ws.at(-2) || m.ws.at(-1)}.webp" srcset="${m.ws.map((w) => `/media/${m.base}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${Math.min(m.w, 2400)}" height="${Math.round(m.h * Math.min(m.w, 2400) / m.w)}" alt="" loading="lazy" decoding="async" style="object-position:${pos}">`; };
@@ -775,6 +776,7 @@ write('CNAME', 'torontotopmedia.ca\n');
 // GitHub Pages: serve the built files exactly as they are (no Jekyll pass).
 write('.nojekyll', '');
 await (EN.photos.hero.spot ? sharp(`${SRC}/${EN.photos.hero.file}`) : sharp(`${SRC}/${EN.photos.hero.file}`).grayscale()).resize(1200, 630, { fit: 'cover', position: 'top' }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#000" opacity=".35"/><svg x="64" y="430" width="420" height="160" viewBox="${LG.vb}"><path fill="#fff" d="${LG.d}"/><path fill="#e10600" d="${LG.red}"/></svg></svg>`) }]).jpeg({ quality: 82 }).toFile(`${OUT}/og.jpg`);
+lean(OUT, cssName, hash, walk);
 const html = walk(OUT).filter((f) => f.endsWith('.html'));
 console.log(`${OUT}: ${pages.length} indexable pages (${pages.filter((p) => p.startsWith('/fr/')).length} French), ${html.length} HTML files, ${Object.keys(IMG).length} photographs`);
 if (OVERB.length) console.log(`images still over budget at the quality floor: ${OVERB.length}`);
