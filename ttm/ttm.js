@@ -417,3 +417,10 @@
 
 // The production brief can be printed for a meeting.
 document.querySelectorAll('[data-print]').forEach((b) => { b.hidden = false; b.addEventListener('click', () => print()); });
+
+// The films: on a wide screen one of them always stays open, because its picture holds the stage.
+document.querySelectorAll('.tf summary').forEach((m) => m.addEventListener('click', (e) => { if (m.parentElement.open && matchMedia('(min-width:1000px)').matches) e.preventDefault(); }));
+
+// The outline of a request for proposal can be copied.
+document.querySelectorAll('[data-copy]').forEach((b) => { b.hidden = false; const was = b.textContent; b.addEventListener('click', async () => { const t = document.querySelector(b.dataset.copy);
+  try { await navigator.clipboard.writeText(t.textContent); b.textContent = b.dataset.done; setTimeout(() => { b.textContent = was; }, 2400); } catch (e) { getSelection().selectAllChildren(t); t.focus(); } }); });

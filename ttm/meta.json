@@ -1,0 +1,422 @@
+{
+ "home": {
+  "t": [
+   "Toronto Video Production Company for Business",
+   "Production vidéo à Toronto pour les entreprises"
+  ],
+  "d": [
+   "Commercials, corporate films and campaign photography for Toronto agencies, lenders, plants and head offices, in English and French. Tell us the date.",
+   "Publicités, films d’entreprise et photos de campagne pour les agences, institutions et sièges sociaux de Toronto, en français et en anglais. Écrivez-nous."
+  ]
+ },
+ "s:video-production": {
+  "t": [
+   "Video Production Toronto: Crew to Final Cut",
+   "Production vidéo à Toronto, du plateau au montage"
+  ],
+  "d": [
+   "One producer for the script, the freight elevator, the crew, the edit and the captions. Toronto video production with a written plan before any booking.",
+   "Une même personne pour le scénario, le monte-charge, l’équipe, le montage et les sous-titres. À Toronto, un plan écrit avant toute réservation."
+  ]
+ },
+ "s:advertising-commercials": {
+  "t": [
+   "TV Commercial Production Company Toronto",
+   "Production de messages publicitaires, Toronto"
+  ],
+  "d": [
+   "Television, streaming and transit-board campaigns produced in Toronto, with your agency or directly. Every length is drawn before the shoot. Send a brief.",
+   "Campagnes télé, Web et affichage dans le transport en commun, produites à Toronto avec votre agence ou en direct. Chaque durée est dessinée d’avance."
+  ]
+ },
+ "s:corporate-media": {
+  "t": [
+   "Corporate Videos for Toronto Head Offices",
+   "Vidéo d’entreprise pour sièges sociaux à Toronto"
+  ],
+  "d": [
+   "Leadership messages, results days, onboarding and staff meetings filmed in Toronto offices before the phones start. Tell us who speaks and who approves.",
+   "Messages de la direction, résultats, accueil des recrues et rencontres du personnel, filmés à Toronto avant les premiers appels. Qui parle, qui approuve?"
+  ]
+ },
+ "s:construction-media": {
+  "t": [
+   "Toronto Construction Video, Photo and Time-Lapse",
+   "Chantiers de Toronto : vidéo, photo, accéléré"
+  ],
+  "d": [
+   "Condominium, hospital and transit builds recorded on a fixed schedule for Toronto owners and contractors, within crane, lane and neighbour limits.",
+   "Tours, hôpitaux et stations filmés selon un calendrier fixe pour les propriétaires et entrepreneurs de Toronto, dans le respect des grues et des voisins."
+  ]
+ },
+ "s:industrial-media": {
+  "t": [
+   "Factory and Plant Video Production in Toronto",
+   "Vidéo d’usine et de fabrication à Toronto"
+  ],
+  "d": [
+   "Process films, virtual plant tours and safety modules shot on running lines in Etobicoke, Scarborough and the GTA. Name the shift and the loudest room.",
+   "Films de procédé, visites d’usine à distance et modules de sécurité tournés sur des lignes en marche, d’Etobicoke à Scarborough. Quel est votre quart?"
+  ]
+ },
+ "s:web-development": {
+  "t": [
+   "Web Development Company Toronto, Bilingual Sites",
+   "Création de sites Web bilingues à Toronto"
+  ],
+  "d": [
+   "Catalogues, clinic networks, festivals and campaign pages built in Toronto in English and French, with the code handed over to you. Ask for a site review.",
+   "Catalogues, réseaux de cliniques, festivals et pages de campagne bâtis à Toronto en français et en anglais; le code vous est remis. Demandez une analyse."
+  ]
+ },
+ "s:full-stack-development": {
+  "t": [
+   "Toronto Portals, Dashboards and Booking Systems",
+   "Portails et systèmes de réservation à Toronto"
+  ],
+  "d": [
+   "Software for Toronto teams whose work waits on approvals: supplier portals, elevator bookings, asset tracking. Bring us the spreadsheet everyone dreads.",
+   "Des logiciels pour les équipes torontoises qui attendent des approbations : fournisseurs, monte-charges, matériel. Apportez-nous le chiffrier redouté."
+  ]
+ },
+ "s:commercial-photography": {
+  "t": [
+   "Corporate and Commercial Photographer Toronto",
+   "Photographe commercial et d’entreprise à Toronto"
+  ],
+  "d": [
+   "Executive portraits, packaging, interiors and plant photography in Toronto, each planned for the page, shelf or wall it is meant for. Send your image list.",
+   "Portraits de dirigeants, emballages, intérieurs et usines photographiés à Toronto, chacun pour la page, la tablette ou le mur prévu. Envoyez votre liste."
+  ]
+ },
+ "s:printing-services": {
+  "t": [
+   "Toronto Printing for Trade Shows and Reports",
+   "Impression à Toronto : salons, rapports, affiches"
+  ],
+  "d": [
+   "Booth walls, bilingual reports, building notices and hoarding, designed and proofed in Toronto, then delivered to the dock or gate you name. Get a quote.",
+   "Murs de kiosque, rapports bilingues, avis d’immeuble et palissades, vérifiés à Toronto puis livrés au quai ou à la barrière de votre choix."
+  ]
+ },
+ "services": {
+  "t": [
+   "Video, Web, Photo and Print Services in Toronto",
+   "Vidéo, Web, photo et impression à Toronto"
+  ],
+  "d": [
+   "Film first, then web, software, photography and print, each available alone. See which Toronto projects need one service and which call for all five.",
+   "Le film d’abord, puis le Web, le logiciel, la photo et l’imprimé, chacun offert seul. Voyez quels projets torontois en demandent un, et lesquels, cinq."
+  ]
+ },
+ "industries": {
+  "t": [
+   "Industries We Film For in Toronto",
+   "Secteurs et films d’entreprise à Toronto"
+  ],
+  "d": [
+   "Twenty-nine Toronto sectors, from agencies and lenders to plants, hospitals and stages. Each page says what gets commissioned and what the shoot must respect.",
+   "Vingt-neuf secteurs torontois, des agences et prêteurs aux usines, hôpitaux et scènes. Chaque page dit ce qui se commande et ce que le tournage doit respecter."
+  ]
+ },
+ "contact": {
+  "t": [
+   "Contact a Toronto Producer About Your Project",
+   "Écrire à une équipe de production à Toronto"
+  ],
+  "d": [
+   "Write three lines: the audience, the place in Toronto and the date that cannot move. A producer answers with questions, then with a scope in writing.",
+   "Écrivez trois lignes : le public, le lieu à Toronto et la date qui ne bouge pas. On vous répond par des questions, puis par une portée écrite."
+  ]
+ },
+ "i:advertising-agencies-brands": {
+  "t": [
+   "White-Label Production for Toronto Agencies",
+   "Production en marque blanche, agences de Toronto"
+  ],
+  "d": [
+   "Your boards, your client, our crew. Production for Toronto agencies under your name, with quotes split by day, talent and version. Send the script tonight.",
+   "Votre scénarimage, votre client, notre équipe. Nous produisons sous le nom de votre agence torontoise, avec un prix par jour, par artiste et par version."
+  ]
+ },
+ "i:architecture-design": {
+  "t": [
+   "Architecture Photography and Film, Toronto",
+   "Photo et film d’architecture à Toronto"
+  ],
+  "d": [
+   "Finished rooms, site visits and awards entries for Toronto architects and designers, shot at the hour the drawing promised. Tell us when the keys change.",
+   "Pièces terminées, visites de chantier et dossiers de concours pour les architectes de Toronto, à l’heure de lumière promise par le dessin."
+  ]
+ },
+ "i:automotive": {
+  "t": [
+   "Automotive Video for Toronto Dealers and Plants",
+   "Vidéo automobile à Toronto et en Ontario"
+  ],
+  "d": [
+   "Showroom launches, parts-plant tours and technician recruitment for Ontario’s car trade, produced from Toronto on closed roads or a lit stage. Ask us how.",
+   "Lancements en salle d’exposition, visites d’usines de pièces et recrutement de techniciens, sur route fermée ou en studio, à partir de Toronto."
+  ]
+ },
+ "i:banking-financial-services": {
+  "t": [
+   "Financial Services Video Production Toronto",
+   "Vidéo pour les services financiers à Toronto"
+  ],
+  "d": [
+   "Client films, branch campaigns and results messages for Toronto lenders and advisers. Compliance sees the script, the graphics and the final cut in order.",
+   "Films pour clients, campagnes de succursale et messages de résultats à Toronto. La conformité voit le texte, les graphiques et le montage, dans l’ordre."
+  ]
+ },
+ "i:commercial-real-estate": {
+  "t": [
+   "Toronto Office and Retail Leasing Videos",
+   "Vidéos de location de bureaux à Toronto"
+  ],
+  "d": [
+   "Leasing films, floor photography and broker cuts for Toronto towers, plazas and warehouses, matched to the lease plan. Tell us which floor is hardest to fill.",
+   "Films de location, photos d’étages et versions pour courtiers des tours, centres et entrepôts de Toronto. Quel étage est le plus difficile à louer?"
+  ]
+ },
+ "i:construction-general-contracting": {
+  "t": [
+   "Toronto Contractor Videos: Bids, Crews, Sites",
+   "Vidéos pour entrepreneurs de Toronto"
+  ],
+  "d": [
+   "Bid presentations, trade recruitment, site orientations and project records for Toronto contractors, filmed under your constructor’s safety plan.",
+   "Présentations d’appel d’offres, recrutement, accueil de chantier et archives de projet pour les entrepreneurs de Toronto, selon votre plan de sécurité."
+  ]
+ },
+ "i:consumer-electronics": {
+  "t": [
+   "Electronics Product Videos Shot in Toronto",
+   "Vidéos de produits électroniques à Toronto"
+  ],
+  "d": [
+   "Device launches, set-up guides and retail loops filmed on a closed Toronto stage, with prototypes logged in and out. Send the embargo date first.",
+   "Lancements d’appareils, guides d’installation et boucles pour magasins, tournés sur un plateau fermé à Toronto; prototypes inscrits à l’entrée et à la sortie."
+  ]
+ },
+ "i:corporate-professional-services": {
+  "t": [
+   "Professional Firm Videos and Headshots Toronto",
+   "Vidéos et portraits de cabinets à Toronto"
+  ],
+  "d": [
+   "Partner films, student recruitment and matching headshots for Toronto law, audit and consulting firms, made between client meetings. Pick a quiet week.",
+   "Films d’associés, recrutement étudiant et portraits assortis pour les cabinets de Toronto, entre deux rencontres de clients. Choisissez une semaine calme."
+  ]
+ },
+ "i:education-institutions": {
+  "t": [
+   "University and College Videos in Toronto",
+   "Vidéos pour universités et collèges, Toronto"
+  ],
+  "d": [
+   "Campus life, research and program films for Toronto universities, colleges and boards, with student consent planned before the shoot. Plan by term.",
+   "Vie de campus, recherche et programmes pour les universités, collèges et conseils de Toronto, le consentement des étudiants étant prévu avant le tournage."
+  ]
+ },
+ "i:energy-utilities": {
+  "t": [
+   "Hydro, Gas and Utility Videos, Toronto",
+   "Vidéos d’électricité et de gaz, Toronto"
+  ],
+  "d": [
+   "Outage explainers, line-crew safety and capital-project films for utilities serving Toronto, shot from outside the limits of approach your crews set.",
+   "Explications de pannes, sécurité des monteurs de lignes et grands travaux pour les distributeurs de Toronto, filmés hors des distances d’approche."
+  ]
+ },
+ "i:engineering-consultancies": {
+  "t": [
+   "Engineering Proposal and Project Films, Toronto",
+   "Films de projets d’ingénierie à Toronto"
+  ],
+  "d": [
+   "Interview-day films, team introductions and project stories for Toronto consultants bidding on water, transit and buildings. Bring the page panels skip.",
+   "Films d’entrevue, présentations d’équipe et récits de projet pour les consultants torontois en eau, en transport et en bâtiment."
+  ]
+ },
+ "i:fashion": {
+  "t": [
+   "Toronto Fashion Photo and Video Production",
+   "Production mode, photo et vidéo, à Toronto"
+  ],
+  "d": [
+   "Lookbooks, runway coverage and online-store sets for Toronto designers and retailers, with casting, steaming and retouching on one call sheet. Send dates.",
+   "Catalogues, défilés et photos de vente en ligne pour les créateurs de Toronto; distribution, repassage et retouche sur une même feuille de service."
+  ]
+ },
+ "i:food-beverage": {
+  "t": [
+   "Food and Beverage Video Production Toronto",
+   "Vidéo alimentaire et boissons à Toronto"
+  ],
+  "d": [
+   "Pours, plates and packing lines filmed for Toronto-area producers, from a stylist’s kitchen to a chilled plant floor. Tell us what melts and how fast.",
+   "Verres, assiettes et lignes d’emballage filmés pour les producteurs de la région de Toronto, de la cuisine de styliste au plancher réfrigéré."
+  ]
+ },
+ "i:forestry-wood-products": {
+  "t": [
+   "Mass Timber and Mill Videos from Toronto",
+   "Vidéos de scierie et de bois massif, Ontario"
+  ],
+  "d": [
+   "Northern mills, panel plants and timber buildings filmed for Ontario’s wood sector by a Toronto team that plans the drive, the weather and the shift.",
+   "Scieries du Nord, usines de panneaux et immeubles en bois filmés pour la filière ontarienne par une équipe de Toronto qui planifie route et météo."
+  ]
+ },
+ "i:healthcare": {
+  "t": [
+   "Hospital and Healthcare Videos in Toronto",
+   "Vidéos d’hôpitaux et de santé à Toronto"
+  ],
+  "d": [
+   "Foundation films, patient teaching and staff recruitment for Toronto hospitals and clinics, with privacy officers involved from the first draft.",
+   "Films de fondation, enseignement aux patients et recrutement pour les hôpitaux et cliniques de Toronto, avec le bureau de la vie privée dès l’ébauche."
+  ]
+ },
+ "i:hospitality": {
+  "t": [
+   "Hotel and Restaurant Videos in Toronto",
+   "Vidéos d’hôtels et de restaurants à Toronto"
+  ],
+  "d": [
+   "Room tours, chef films and event-sales reels for Toronto hotels, venues and restaurants, made between checkout and check-in. Tell us your quietest Monday.",
+   "Visites de chambres, films de chefs et vidéos de vente d’événements à Toronto, tournés entre deux arrivées. Dites-nous votre lundi le plus calme."
+  ]
+ },
+ "i:industrial-manufacturing": {
+  "t": [
+   "Manufacturing Videos for Toronto Plants",
+   "Vidéos de fabrication pour usines de Toronto"
+  ],
+  "d": [
+   "Machine demonstrations, supplier-audit tours and trades recruitment filmed in Toronto-area plants, with your process owner checking every close-up.",
+   "Démonstrations de machines, visites d’audit et recrutement de gens de métier, filmés dans les usines de la région; votre responsable vérifie chaque plan."
+  ]
+ },
+ "i:infrastructure-transportation": {
+  "t": [
+   "Transit and Infrastructure Films in Toronto",
+   "Films de transport et d’infrastructures, Toronto"
+  ],
+  "d": [
+   "Station builds, bridge work and neighbour updates filmed for Toronto transit and road owners, inside possession windows and flagging plans. Ask for dates.",
+   "Stations, ponts et nouvelles au voisinage filmés pour les maîtres d’ouvrage torontois, pendant les fermetures planifiées. Demandez nos disponibilités."
+  ]
+ },
+ "i:insurance-institutional-finance": {
+  "t": [
+   "Insurance Company Videos in Toronto",
+   "Vidéos pour assureurs à Toronto"
+  ],
+  "d": [
+   "Claims stories, broker training and plan-member explainers for Toronto insurers and pension managers, written so a worried reader follows every step.",
+   "Récits de réclamation, formation des courtiers et explications aux participants pour les assureurs et gestionnaires de retraite de Toronto."
+  ]
+ },
+ "i:investment-management-reits": {
+  "t": [
+   "Toronto REIT and Fund Manager Videos",
+   "Vidéos de FPI et de fonds à Toronto"
+  ],
+  "d": [
+   "Unitholder updates, property portfolios and manager commentary filmed in Toronto, checked line by line against the filed numbers before release.",
+   "Nouvelles aux porteurs de parts, portefeuilles d’immeubles et commentaires de gestionnaires, vérifiés ligne par ligne avec les chiffres déposés."
+  ]
+ },
+ "i:luxury-goods": {
+  "t": [
+   "Luxury Goods Films and Photography Toronto",
+   "Films et photos de produits de luxe, Toronto"
+  ],
+  "d": [
+   "Watches, jewellery, leather and private client evenings filmed in Toronto with a jeweller’s patience and a guard at the door. Tell us what must stay unseen.",
+   "Montres, bijoux, cuir et soirées privées filmés à Toronto avec une patience de joaillier et un gardien à la porte. Que faut-il garder hors champ?"
+  ]
+ },
+ "i:military-defence-aerospace": {
+  "t": [
+   "Aerospace and Defence Videos, Toronto",
+   "Vidéos d’aérospatiale et de défense, Toronto"
+  ],
+  "d": [
+   "Hangar work, landing-gear shops and training films for Ontario aerospace and defence suppliers, planned with your export-control lead before we scout.",
+   "Hangars, ateliers de trains d’atterrissage et formation pour les fournisseurs ontariens; votre responsable des exportations valide le repérage."
+  ]
+ },
+ "i:mining-natural-resources": {
+  "t": [
+   "Mining Investor Videos for Toronto Issuers",
+   "Vidéos minières pour émetteurs de Toronto"
+  ],
+  "d": [
+   "Site films, core-shed walks and results messages for mining companies listed in Toronto, in one trip north and one morning on Bay Street. Send the calendar.",
+   "Films de site, visites de carothèque et messages de résultats pour les minières inscrites à Toronto : un voyage dans le Nord, une matinée rue Bay."
+  ]
+ },
+ "i:national-international-campaigns": {
+  "t": [
+   "Canada-Wide Campaigns Produced in Toronto",
+   "Campagnes pancanadiennes produites à Toronto"
+  ],
+  "d": [
+   "One Toronto shoot built for ten provinces: both languages, regional offers, seasonal wardrobe and every screen size. Ask to see a version map.",
+   "Un tournage à Toronto conçu pour dix provinces : deux langues, offres régionales, garde-robe de saison et tous les écrans. Demandez la carte des versions."
+  ]
+ },
+ "i:pharmaceuticals": {
+  "t": [
+   "Pharmaceutical Video Production in Toronto",
+   "Production vidéo pharmaceutique à Toronto"
+  ],
+  "d": [
+   "Clean-room tours, congress films and staff training for Toronto life-sciences companies, reviewed by medical, legal and regulatory before the edit locks.",
+   "Salles blanches, films de congrès et formation pour les sciences de la vie à Toronto, revus par les équipes médicale, juridique et réglementaire."
+  ]
+ },
+ "i:professional-sports": {
+  "t": [
+   "Toronto Sports Sponsor and Team Videos",
+   "Vidéos d’équipes et de commanditaires, Toronto"
+  ],
+  "d": [
+   "Partner spots, ticket campaigns and community films for Toronto teams and venues, shot in the ninety minutes an athlete can give. Tell us the travel dates.",
+   "Messages de partenaires, campagnes de billets et films communautaires à Toronto, tournés dans les 90 minutes qu’un athlète peut donner."
+  ]
+ },
+ "i:real-estate-development": {
+  "t": [
+   "Condo and Development Videos in Toronto",
+   "Vidéos de projets immobiliers à Toronto"
+  ],
+  "d": [
+   "Presentation-centre films, neighbourhood portraits and construction updates for Toronto developers, honest about what is built and what is drawn.",
+   "Films de centre de présentation, portraits de quartier et nouvelles de chantier pour les promoteurs de Toronto; le dessin n’y passe jamais pour du réel."
+  ]
+ },
+ "i:retail": {
+  "t": [
+   "Toronto Retail Videos: Stores, Staff, Launches",
+   "Vidéos de commerce de détail à Toronto"
+  ],
+  "d": [
+   "Store openings, planogram training and distribution-centre films for Toronto retailers, shot after closing with one camera cart and quiet lights.",
+   "Ouvertures de magasin, formation en étalage et centres de distribution pour les détaillants de Toronto, tournés après la fermeture, sans bruit."
+  ]
+ },
+ "i:technology-enterprise-software": {
+  "t": [
+   "Software Company Videos in Toronto",
+   "Vidéos pour éditeurs de logiciels, Toronto"
+  ],
+  "d": [
+   "Product demos, customer stories and engineering recruitment for Toronto software firms, with real screens cleaned of real data. Tell us the release date.",
+   "Démonstrations, histoires de clients et recrutement d’ingénieurs pour les éditeurs de Toronto; de vrais écrans, sans vraies données. À quand la sortie?"
+  ]
+ }
+}
