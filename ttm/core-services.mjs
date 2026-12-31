@@ -5,7 +5,7 @@ export const CORE = [
   { id: 'video', slug: 'video-production', n: ['Video production', 'Production vidéo'], m: ['Video', 'Vidéo'],
     under: ['advertising-commercials', 'television-commercials', 'national-advertising-campaigns', 'digital-social-advertising', 'commercial-cinematography', 'corporate-brand-films', 'product-launches', 'recruitment-campaigns', 'corporate-media', 'engineering-project-films', 'industrial-media', 'construction-media', 'event-media'] },
   { id: 'web', slug: 'web-development', n: ['Web development', 'Développement Web'], m: ['Web', 'Web'], under: ['brand-digital'] },
-  { id: 'fullstack', slug: 'full-stack-development', n: ['Full-stack development', 'Développement Web full stack'], m: ['Full-stack', 'Full stack'], under: [] },
+  { id: 'fullstack', slug: 'full-stack-development', n: ['Full-stack development', 'Applications Web sur mesure'], m: ['Full-stack', 'Full stack'], under: [] },
   { id: 'photo', slug: 'commercial-photography', n: ['Photography', 'Photographie'], m: ['Photography', 'Photo'],
     under: ['architectural-photography', 'corporate-photography', 'technical-photography', 'real-estate-media', 'food-beverage-advertising', 'luxury-fashion-campaigns', 'out-of-home-advertising'] },
   { id: 'print', slug: 'printing-services', n: ['Printing services', 'Services d’impression'], m: ['Printing', 'Impression'], under: ['brand-digital', 'out-of-home-advertising', 'engineering-pursuit-media'] },
@@ -85,8 +85,8 @@ export default [
       ['Where is our data kept?', 'On hosting you choose. The proposal names the country, the accounts, the backups and the retention period, and your privacy lead approves them.'],
       ['What happens if we change supplier later?', 'You already hold the source code, the documentation and the accounts, so another team can take over.'],
     ] },
-  fr: { name: 'Développement Web full stack', title: 'Développement Web full stack à Toronto',
-    desc: 'Développement Web full stack à Toronto : portails clients, salles de révision, bibliothèques de fichiers, réservation, soumissions et tableaux de bord.',
+  fr: { name: 'Applications Web sur mesure', title: 'Applications Web sur mesure à Toronto',
+    desc: 'Applications Web sur mesure à Toronto : portails clients, salles de révision, bibliothèques de fichiers, réservation, soumissions et tableaux de bord.',
     kicker: 'Ce qui travaille derrière la page.',
     lede: 'Portails clients, salles de révision, bibliothèques de fichiers, outils de réservation et de soumission, chacun construit pour une tâche précise qui passe encore par des courriels, des feuilles de calcul et la mémoire de quelqu’un.',
     body: [
@@ -103,7 +103,7 @@ export default [
     deliverables: ['Un système fonctionnel sur l’hébergement de votre choix', 'Le code source et la documentation technique, qui vous appartiennent', 'Des guides d’administration et d’utilisation dans les deux langues', 'Un registre des essais, des rôles et des règles sur les données'],
     steps: [['La tâche aujourd’hui', 'Nous suivons un cas réel du début à la fin et nous notons chaque relais.'], ['Rôles et règles', 'Qui se connecte, qui voit quoi, qui approuve et ce qui est conservé.'], ['Première version', 'Le chemin le plus court qui règle le problème, à une adresse privée.'], ['Essai', 'Les gens qui s’en serviront l’essaient sur du vrai travail, et nous changeons ce qui les ralentit.'], ['Remise', 'Le code, les comptes, les guides dans les deux langues et un plan d’entretien.']],
     faq: [
-      ['Quelle est la différence entre le développement Web et le développement Web full stack?', 'Un site se lit. Un système s’utilise. Si les gens ont seulement besoin de voir de l’information et de vous écrire, c’est du développement Web. S’ils ouvrent une session, déposent des fichiers, approuvent, réservent ou calculent, c’est du développement full stack, parce qu’il y a des comptes, des données et des règles.'],
+      ['Quelle est la différence entre le développement Web et le applications Web sur mesure?', 'Un site se lit. Un système s’utilise. Si les gens ont seulement besoin de voir de l’information et de vous écrire, c’est du développement Web. S’ils ouvrent une session, déposent des fichiers, approuvent, réservent ou calculent, c’est du développement full stack, parce qu’il y a des comptes, des données et des règles.'],
       ['Pouvez-vous relier le système à nos logiciels actuels?', 'D’ordinaire, oui, lorsque le responsable du logiciel est d’accord et qu’une connexion est prise en charge. Nous confirmons les deux avant que la proposition soit finale.'],
       ['Où nos données sont-elles conservées?', 'Sur l’hébergement de votre choix. La proposition précise le pays, les comptes, les sauvegardes et la durée de conservation, et votre responsable de la vie privée les approuve.'],
       ['Et si nous changeons de fournisseur plus tard?', 'Vous avez déjà le code source, la documentation et les comptes : une autre équipe peut prendre le relais.'],
