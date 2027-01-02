@@ -1,0 +1,392 @@
+{
+ "host": "torontotopmedia.ca",
+ "brand": "Toronto Top Media",
+ "url": [
+  "/filming-in-toronto/",
+  "/fr/tourner-a-toronto/"
+ ],
+ "contact": [
+  "/contact/production/",
+  "/fr/contact/production/"
+ ],
+ "shell": "/privacy/",
+ "after": [
+  "/shooting-calendar/",
+  "/fr/calendrier-de-tournage/"
+ ],
+ "services": {
+  "video": "/services/video-production/",
+  "web": "/services/web-development/",
+  "fullstack": "/services/full-stack-development/",
+  "photo": "/services/commercial-photography/",
+  "print": "/services/printing-services/"
+ },
+ "checked": "2027-01-01",
+ "meta": {
+  "t": [
+   "Filming in Toronto: Permits, Nights, Neighbours",
+   "Tourner à Toronto : permis, nuits et voisins"
+  ],
+  "d": [
+   "How a Toronto film permit works: two business days, 48-hour letters, $2 million insurance, night exemptions, parking and what needs no permit.",
+   "Le permis de tournage de Toronto : deux jours ouvrables, lettres de 48 heures, assurance de 2 millions, exemptions de nuit et stationnement."
+  ]
+ },
+ "guide": {
+  "h": [
+   "Filming in Toronto",
+   "Tourner à Toronto"
+  ],
+  "lead": [
+   "Toronto films every day of the year, and its Film Office has a clear answer for most questions. Two full business days can be enough for a simple permit. What lengthens a file is the night, the park, the closed street and the neighbours. Here is the order we follow.",
+   "Toronto tourne tous les jours de l’année, et son bureau du film a une réponse claire à la plupart des questions. Deux jours ouvrables complets peuvent suffire pour un permis simple. Ce qui allonge un dossier, c’est la nuit, le parc, la rue fermée et les voisins. Voici l’ordre que nous suivons."
+  ],
+  "facts": [
+   {
+    "k": [
+     "Permit office",
+     "Bureau des permis"
+    ],
+    "v": [
+     "Film Office, City of Toronto, under Municipal Code Chapter 459",
+     "Bureau du film, Ville de Toronto, selon le chapitre 459 du code municipal"
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "k": [
+     "Minimum notice",
+     "Préavis minimal"
+    ],
+    "v": [
+     "2 full business days; 3 for a park; more for a closure",
+     "2 jours ouvrables complets; 3 pour un parc; plus pour une fermeture"
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "k": [
+     "Notice to neighbours",
+     "Avis aux voisins"
+    ],
+    "v": [
+     "In writing, at least 48 hours before you arrive",
+     "Par écrit, au moins 48 heures avant l’arrivée"
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "k": [
+     "Insurance",
+     "Assurance"
+    ],
+    "v": [
+     "$2 million per occurrence or more, the City as additional insured",
+     "2 millions de dollars par sinistre ou plus, la Ville comme assurée additionnelle"
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "k": [
+     "Night hours",
+     "Heures de nuit"
+    ],
+    "v": [
+     "11 p.m. to 7 a.m. takes an exemption",
+     "De 23 h à 7 h, une exemption est requise"
+    ],
+    "s": [
+     0
+    ]
+   }
+  ],
+  "parts": [
+   {
+    "h": [
+     "Count from Wednesday",
+     "Compter à partir du mercredi"
+    ],
+    "p": [
+     [
+      "The day you submit does not count, and a request received after 4:30 p.m. is stamped the next business day. A Monday, a Saturday and a Sunday shoot all need the file in on Wednesday. Write the date of the first cone on the calendar, not the date of the first take.",
+      "Le jour de l’envoi ne compte pas, et une demande reçue après 16 h 30 est datée du jour ouvrable suivant. Un tournage du lundi, du samedi ou du dimanche demande un dossier remis le mercredi. Inscrivez au calendrier la date du premier cône, pas celle de la première prise."
+     ]
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "h": [
+     "The night belongs to the street",
+     "La nuit appartient à la rue"
+    ],
+    "p": [
+     [
+      "Filming or parking overnight in a residential zone is refused if a majority of the affected owners or occupants object to the “Have Your Say” letter. A residential block may also be used only twice in a calendar year. We would look for an industrial street before we wrote a longer letter.",
+      "Tourner ou stationner la nuit en zone résidentielle est refusé si une majorité des propriétaires ou occupants touchés s’y oppose, en réponse à une lettre de consultation. Un même îlot résidentiel ne sert que deux fois par année civile. Nous chercherions une rue industrielle avant d’écrire une plus longue lettre."
+     ]
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "h": [
+     "Trucks, yes; cars, no",
+     "Les camions, oui; les voitures, non"
+    ],
+    "p": [
+     [
+      "Production vehicles can be given street parking; the crew’s personal cars cannot. Nobody idles, and nobody is towed to make room. Traffic may be held for three minutes at most, outside rush hour, with a paid duty officer present.",
+      "Les véhicules de production peuvent obtenir du stationnement dans la rue; les voitures personnelles de l’équipe, non. Aucun moteur ne tourne à l’arrêt, et on ne remorque personne pour faire de la place. La circulation s’arrête trois minutes au plus, hors des heures de pointe, avec un agent en service rémunéré."
+     ]
+    ],
+    "s": [
+     0
+    ]
+   },
+   {
+    "h": [
+     "What falls outside the film permit",
+     "Ce qui n’entre pas dans le permis"
+    ],
+    "p": [
+     [
+      "Internal corporate training videos, real estate advertisements and surveys are not treated as commercial filming, though other approvals may apply. Still photography on a street needs the film permit; in a park it goes through the parks division. Tell us the use, and the right desk follows.",
+      "Les vidéos de formation internes, les annonces immobilières et les relevés ne sont pas traités comme des tournages commerciaux, mais d’autres autorisations peuvent s’appliquer. La photographie commerciale dans la rue demande le permis de tournage; dans un parc, elle relève du service des parcs. Dites-nous l’usage, et le bon bureau suivra."
+     ]
+    ],
+    "s": [
+     0
+    ]
+   }
+  ],
+  "sources": [
+   {
+    "n": [
+     "City of Toronto, Guidelines for Filming",
+     "Ville de Toronto, lignes directrices de tournage (en anglais)"
+    ],
+    "url": "https://www.toronto.ca/business-economy/industry-sector-support/film/guidelines-for-filming-in-toronto/",
+    "read": "2027-01-01"
+   },
+   {
+    "n": [
+     "City of Toronto, Plan Your Shoot",
+     "Ville de Toronto, préparer son tournage (en anglais)"
+    ],
+    "url": "https://www.toronto.ca/business-economy/industry-sector-support/film/plan-your-shoot/",
+    "read": "2027-01-01"
+   },
+   {
+    "n": [
+     "Toronto Municipal Code, Chapter 459, Filming (PDF)",
+     "Code municipal de Toronto, chapitre 459, PDF (en anglais)"
+    ],
+    "url": "https://www.toronto.ca/legdocs/municode/1184_459.pdf",
+    "read": "2027-01-01"
+   }
+  ]
+ },
+ "core": {
+  "video": {
+   "lead": [
+    "Toronto clients rarely commission one film. They commission a commercial, its French version, a cut for the lobby screen and something for staff, all due the same week. We plan them as one shoot, with one producer, one schedule and one round of approvals. Before you sign anything, you see each location, who owns it and what it takes to get in.",
+    "À Toronto, on commande rarement un seul film. On commande une publicité, sa version française, une version pour l’écran du hall et quelque chose pour le personnel, le tout pour la même semaine. Nous en faisons un seul tournage : une personne à la production, un horaire, une ronde d’approbations. Avant de signer, vous voyez chaque lieu, son propriétaire et ce qu’il faut pour y entrer."
+   ],
+   "pts": [
+    {
+     "h": [
+      "A boardroom on the fortieth floor",
+      "Une salle de conférence au quarantième étage"
+     ],
+     "p": [
+      "In a Bay Street tower the building has as much say as the tenant. Gear goes up the freight elevator in a booked slot, the lobby is closed to us at lunch, and the landlord wants paperwork days ahead. We would arrange it, film your executives before nine and leave the boardroom free when markets open.",
+      "Dans une tour de la rue Bay, l’immeuble a autant à dire que le locataire. Le matériel monte par le monte-charge à l’heure réservée, le hall nous est fermé le midi et le gestionnaire veut les documents des jours d’avance. Nous nous en chargerions, filmerions vos dirigeants avant 9 h et libérerions la salle à l’ouverture des marchés."
+     ]
+    },
+    {
+     "h": [
+      "A first night at the plant",
+      "Une première nuit à l’usine"
+     ],
+     "p": [
+      "A food plant in Etobicoke competes with every warehouse along Highway 427 for the same applicants. We would follow one new hire through a first night: the locker, the hairnet, the trainer, the meal at two in the morning. Captioned in six languages for phones, it answers the question people are too polite to ask.",
+      "Une usine alimentaire d’Etobicoke se dispute les mêmes candidats que tous les entrepôts de l’autoroute 427. Nous suivrions une nouvelle recrue pendant sa première nuit : le casier, le filet à cheveux, la formatrice, le repas à deux heures du matin. Sous-titré en six langues pour le téléphone, le film répond à la question que les gens n’osent pas poser."
+     ]
+    },
+    {
+     "h": [
+      "Three minutes before the pledge cards",
+      "Trois minutes avant les promesses de don"
+     ],
+     "p": [
+      "A hospital foundation has one moment at its gala when the room goes quiet. We would make a film for exactly that moment: one patient, one nurse, no statistics, mixed for the loudspeakers in that hall, with a short version for the appeal that goes out next morning. The patient approves each shot first.",
+      "Au gala d’une fondation d’hôpital, il y a un moment où la salle se tait. Nous ferions un film pour ce moment précis : une patiente, un infirmier, aucune statistique, un son mixé pour les haut-parleurs de cette salle, et une version courte pour la sollicitation du lendemain. La patiente approuve d’abord chaque plan."
+     ]
+    }
+   ]
+  },
+  "web": {
+   "lead": [
+    "A Toronto website usually has three readers at once: a buyer comparing five suppliers over lunch, a procurement officer hunting for documents and a candidate reading on the subway. We build for all three. Pages open quickly in English and French, proof is easy to find, forms sort themselves, and the film loads after the words.",
+    "À Toronto, un site Web a d’ordinaire trois lecteurs à la fois : une acheteuse qui compare cinq fournisseurs en dînant, un responsable des achats qui cherche des documents et un candidat qui lit dans le métro. Nous construisons pour les trois. Les pages s’ouvrent vite en français et en anglais, les preuves se trouvent facilement, les formulaires se trient tout seuls et le film se charge après le texte."
+   ],
+   "pts": [
+    {
+     "h": [
+      "A catalogue that is wrong by Friday",
+      "Un catalogue déjà périmé le vendredi"
+     ],
+     "p": [
+      "A distributor near the airport e-mails the same three-hundred-page PDF to every contractor, and prices change the same week. We would turn it into searchable product pages fed by the stock system, with trade prices behind a sign-in, reordering from the last invoice and a sheet that prints cleanly at the counter.",
+      "Près de l’aéroport, un distributeur envoie le même PDF de trois cents pages à tous ses entrepreneurs, et les prix changent la même semaine. Nous en ferions des pages de produits consultables, alimentées par le système de stocks, avec prix de gros après connexion, nouvelle commande à partir de la dernière facture et une fiche qui s’imprime proprement au comptoir."
+     ]
+    },
+    {
+     "h": [
+      "Nine clinics and one head office",
+      "Neuf cliniques et un siège social"
+     ],
+     "p": [
+      "Patients want the nearest door, today’s hours and someone who speaks Tamil or Portuguese. We would give each clinic its own page with transit directions, live hours, languages at the desk and a booking link, while head office corrects shared text once. Health details would never travel through a general contact form.",
+      "Les patients cherchent la porte la plus proche, les heures du jour et quelqu’un qui parle tamoul ou portugais. Nous donnerions à chaque clinique sa page : trajet en transport en commun, heures à jour, langues parlées à l’accueil, lien de rendez-vous. Le siège social corrige les textes communs une seule fois. Aucun renseignement médical ne passerait par un formulaire général."
+     ]
+    },
+    {
+     "h": [
+      "A festival that sells out in a morning",
+      "Un festival complet en une matinée"
+     ],
+     "p": [
+      "An arts festival gets a year of traffic between nine and noon on one day. We would build a site that stays up when tickets open, shows venues on a map with the streetcar stops, publishes a schedule change in one click and leaves each sponsor a page with the numbers it was promised.",
+      "Un festival reçoit une année de visites entre 9 h et midi, un seul jour. Nous bâtirions un site qui tient bon à l’ouverture de la billetterie, montre les salles sur une carte avec les arrêts de tramway, publie un changement d’horaire en un clic et laisse à chaque commanditaire une page avec les chiffres promis."
+     ]
+    }
+   ]
+  },
+  "fullstack": {
+   "lead": [
+    "We build web systems for Toronto teams whose work passes through many hands: property managers, lenders, contractors, foundations, agencies. One sign-in, one current version, one record of who approved what. We start with the step that costs you the most time each week, make that one work properly, then connect the rest.",
+    "Nous bâtissons des systèmes Web pour des équipes torontoises dont le travail passe par bien des mains : gestionnaires d’immeubles, prêteurs, entrepreneurs, fondations, agences. Une connexion, une version à jour, un registre de qui a approuvé quoi. Nous commençons par l’étape qui vous coûte le plus de temps chaque semaine, la réglons comme il faut, puis relions le reste."
+   ],
+   "pts": [
+    {
+     "h": [
+      "Freight elevators for forty towers",
+      "Les monte-charges de quarante tours"
+     ],
+     "p": [
+      "A property manager answers the same request all day: a move, a delivery, a film crew, the freight elevator. We would build a booking page per building with its own rules, insurance upload, deposit status and a calendar the concierge can see. When a certificate on file expires, the system asks for a new one.",
+      "Une gestionnaire d’immeubles répond à la même demande toute la journée : un déménagement, une livraison, une équipe de tournage, le monte-charge. Nous bâtirions une page de réservation par immeuble, avec ses règles, l’envoi de l’attestation d’assurance, l’état du dépôt de sécurité et un calendrier que voit la conciergerie. Quand une attestation expire, le système en réclame une autre."
+     ]
+    },
+    {
+     "h": [
+      "The same questionnaire, five times",
+      "Le même questionnaire, cinq fois"
+     ],
+     "p": [
+      "A supplier to a lender completes one security questionnaire for five departments. We would build a portal that keeps each answer with its owner and expiry date, shows risk staff what changed since last year, and exports the file auditors ask for. Access is logged, and sensitive documents stay where your security team decides.",
+      "Le fournisseur d’un prêteur remplit un même questionnaire de sécurité pour cinq services. Nous bâtirions un portail qui garde chaque réponse avec son responsable et sa date d’expiration, montre à l’équipe du risque ce qui a changé depuis l’an dernier et exporte le dossier que demandent les vérificateurs. Les accès sont consignés, et les documents sensibles restent là où votre équipe de sécurité le décide."
+     ]
+    },
+    {
+     "h": [
+      "Where is the heater from Site Six?",
+      "Où est la chaufferette du chantier six?"
+     ],
+     "p": [
+      "A contractor with nine sites moves lifts, heaters and fencing by text message. We would give every item a tag and a page: where it is, who signed for it, when it was last inspected. Supers request from a phone, the yard sees tomorrow’s load, and nobody pays another month for a machine already returned.",
+      "Un entrepreneur qui a neuf chantiers déplace nacelles, chaufferettes et clôtures par texto. Nous donnerions à chaque appareil une étiquette et une page : où il est, qui a signé, date de la dernière inspection. Les surintendants font leurs demandes au téléphone, la cour voit le chargement du lendemain, et personne ne paie un mois de plus pour une machine déjà rendue."
+     ]
+    }
+   ]
+  },
+  "photo": {
+   "lead": [
+    "We photograph Toronto companies at work: leaders in their own offices, packaged goods on a lit table, towers at dusk, plants in Scarborough and North York, food before it cools. Each picture is planned for the place where it will be seen, whether that is a transit shelter, a pitch deck, an annual report or a product page.",
+    "Nous photographions les entreprises de Toronto au travail : des dirigeants dans leurs bureaux, des produits emballés sur une table éclairée, des tours au crépuscule, des usines de Scarborough et de North York, des plats encore chauds. Chaque image est pensée pour l’endroit où elle sera vue : un abribus, une présentation, un rapport annuel ou une page de produit."
+   ],
+   "pts": [
+    {
+     "h": [
+      "Forty advisers, two days, three floors",
+      "Quarante conseillers, deux jours, trois étages"
+     ],
+     "p": [
+      "A wealth firm needs forty portraits that look like one set. We would put the lights on wheels, give each person a seven-minute slot and a note about clothing, and show the picks on a screen while they are still seated. Latecomers join a later session, on the same grey, at the same height.",
+      "Une firme de gestion de patrimoine veut quarante portraits qui forment un ensemble. Nous mettrions l’éclairage sur roulettes, donnerions à chacun un créneau de sept minutes et une note sur les vêtements, et montrerions les images à l’écran avant que la personne se lève. Les absents viennent à une autre séance, sur le même gris, à la même hauteur."
+     ]
+    },
+    {
+     "h": [
+      "One bag, two languages, every grocer",
+      "Un sac, deux langues, tous les épiciers"
+     ],
+     "p": [
+      "A snack brand sells one bag in English and French. We would photograph the pack from the front, the back and three-quarters, in each provincial version, and name the files the way grocers’ portals ask. The same morning gives the recipe pictures, because the bowl is already lit and the food is already open.",
+      "Une marque de grignotines vend un même sac en français et en anglais. Nous photographierions l’emballage de face, de dos et de trois quarts, dans chaque version provinciale, et nommerions les fichiers comme l’exigent les portails des épiciers. La même matinée donne les photos de recettes : le bol est déjà éclairé et les produits sont ouverts."
+     ]
+    },
+    {
+     "h": [
+      "The lobby, empty and then full",
+      "Le hall, vide puis plein"
+     ],
+     "p": [
+      "A landlord has rebuilt a lobby and wants tenants to see it. At seven on a Sunday the revolving doors are still and the stone is clean, so we would photograph it empty. On Tuesday at half past eight we would return for the people crossing it, because a lease is sold on both.",
+      "Un propriétaire a refait son hall et veut que les locataires le voient. À 7 h, le dimanche, les portes tournantes sont immobiles et la pierre est propre : nous le photographierions vide. Le mardi à 8 h 30, nous reviendrions pour les gens qui le traversent, car un bail se vend avec les deux images."
+     ]
+    }
+   ]
+  },
+  "print": {
+   "lead": [
+    "We design, proof and manage the printed side of a Toronto launch: booth walls, board reports, menus, building notices, site hoarding, direct mail, safety signs. Every job starts with where the piece will be read and from how far away. Quantities, paper and delivery dates are set out in the quote.",
+    "Nous concevons, vérifions et suivons le volet imprimé d’un lancement à Toronto : murs de kiosque, rapports au conseil, menus, avis d’immeuble, palissades de chantier, publipostage, affiches de sécurité. Chaque travail part de l’endroit où la pièce sera lue, et de quelle distance. Quantités, papier et dates de livraison figurent dans la soumission."
+   ],
+   "pts": [
+    {
+     "h": [
+      "A booth that fits the freight door",
+      "Un kiosque qui passe la porte de service"
+     ],
+     "p": [
+      "A trade show runs on someone else’s clock: a delivery window, a dock, a house crew, a floor that closes at ten. We would size the walls for the elevator and the crate, number each panel and send one drawing the installers can follow without telephoning you during the night.",
+      "Un salon suit l’horaire de quelqu’un d’autre : une plage de livraison, un quai, une équipe maison, une salle qui ferme à 22 h. Nous dimensionnerions les murs pour l’ascenseur et la caisse, numéroterions chaque panneau et enverrions un seul dessin que les monteurs peuvent suivre sans vous téléphoner en pleine nuit."
+     ]
+    },
+    {
+     "h": [
+      "No hot water on Tuesday",
+      "Pas d’eau chaude mardi"
+     ],
+     "p": [
+      "Four hundred households need to know that the water is off. We would write the notice in plain English, set it in the building’s main languages, print it large enough to read in a moving elevator and add a code for the spoken version. A door card follows for those who stayed in.",
+      "Quatre cents foyers doivent savoir que l’eau sera coupée. Nous rédigerions l’avis en langage clair, le mettrions dans les principales langues de l’immeuble, l’imprimerions assez gros pour être lu dans un ascenseur en marche et ajouterions un code vers la version audio. Une carte de porte suit pour ceux qui ne sont pas sortis."
+     ]
+    },
+    {
+     "h": [
+      "One report, two front covers",
+      "Un rapport, deux couvertures"
+     ],
+     "p": [
+      "A national association with its head office in Toronto answers to members in every province. We would lay out its annual report with two openings, English from one side and French from the other, one set of charts, and figures formatted the way each reader expects. A short run goes to the meeting, a tagged file to the website.",
+      "Une association nationale établie à Toronto rend compte à des membres de toutes les provinces. Nous mettrions en pages son rapport annuel avec deux entrées, le français d’un côté, l’anglais de l’autre, une seule série de graphiques et des chiffres présentés selon l’usage de chaque langue. Un court tirage va à l’assemblée, un fichier balisé va sur le site."
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node ttm/build.mjs",
-    "build:docs": "TTM_OUT=docs node ttm/build.mjs && python3 qa/enquiry_origin.py docs",
+    "build:docs": "TTM_OUT=docs node ttm/build.mjs && python3 qa/local_pages.py docs && python3 qa/enquiry_origin.py docs",
     "check": "python3 ttm/check.py dist-ttm",
     "check:docs": "python3 ttm/check.py docs"
   },
